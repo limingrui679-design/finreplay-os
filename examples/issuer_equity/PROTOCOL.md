@@ -1,0 +1,7 @@
+# Apple share-count and valuation study
+
+Take the first reported FY2021–FY2026 annual and third-quarter figures from Apple's twelve as-filed 10-K/Q reports. Align each with its SEC accession and retained filing date. Reconcile beginning shares less gross repurchases plus net issuance to ending shares (thousands), and net income to diluted earnings per share. Keep the subsequent cover-page count, the period-end count and the period-average diluted count distinct. Identify reporting pages for the source facts.
+
+Run two strictly historical forecasts. At each annual filing, forecast next fiscal year-end shares using (a) the current closing balance or (b) the prior year's repurchase and issuance pace. At each third-quarter filing forecast year-end using the rounded calendar fraction remaining applied to the observed net share change since fiscal year opening; the primary method uses exact calendar days. Compare with holding the quarter-end count fixed. Use information released by the respective filing only. Exclude stock splits by starting after Apple's 2020 split.
+
+Evaluate a fixed-total-earnings EPS sensitivity and an equity cash allocation sensitivity. For the latter start with total pre-buyback equity value, subtract the cash paid, then divide by post-buyback shares. Separate reported repurchase programme amounts from cash-flow-statement settlement amounts. Publish the business assumptions, a share-neutral break-even condition, forecast errors and falsification triggers. Fund performance and realised investor returns are outside the estimation target.

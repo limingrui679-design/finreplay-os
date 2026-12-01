@@ -1,0 +1,5 @@
+horizon,model,forecasts,mae_million_shares,bias_million_shares,wins
+One fiscal year,hold,5,378.9054,378.9054,0
+One fiscal year,bridge,5,77.7596,-61.7952,5
+Q3 to year end,hold,6,107.5925,107.5925,0
+Q3 to year end,bridge,6,13.66294028,8.06138472,6

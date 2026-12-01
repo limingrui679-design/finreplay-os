@@ -13,4 +13,6 @@ The notebook [`point_in_time_vs_revised.ipynb`](point_in_time_vs_revised.ipynb) 
 distinction between economic time, knowledge time, and later revisions using the bundled scenario
 catalog. It does not embed a claimed investment result.
 
+The [Apple issuer equity study](issuer_equity/README.md) uses the checkout’s 120 page-located facts to rebuild twelve filing snapshots in TimeVault.
+
 For source-specific live access, start with the [adapter authoring and safety guide](../docs/adapter-authoring.md).
