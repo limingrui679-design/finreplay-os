@@ -17,6 +17,8 @@ The Silicon Valley Bank example runs seven analysis engines on seven archived SE
 
 Quantitative researchers can use the same workflow to audit a backtest, and risk teams can trace a historical conclusion to the release or filing that supported it. [Project governance](docs/project-governance.md)
 
+**Single-issuer equity research.** Follow six years of Apple repurchases and employee issuance from the filing footnotes to a per-share valuation. The study reconciles all six annual balances and checks eleven forecasts against later filings. [Read the research and replay the figures](examples/issuer_equity/README.md)
+
 ## Three-minute offline demo
 
 The flagship demo runs from seven byte-locked official-source facts bundled in the package. It
