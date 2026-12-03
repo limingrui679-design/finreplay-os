@@ -18,3 +18,7 @@ jobs:
         run: |
           python -m comparisons.eps_attribution > "$RUNNER_TEMP/comparison.csv"
           diff -u comparisons/eps-attribution.csv "$RUNNER_TEMP/comparison.csv"
+      - name: Match the FY2026 SEC-rendered annual statements to the as-filed PDF
+        run: |
+          python -m unittest comparisons.test_sec_rendered
+          python -m comparisons.sec_rendered
