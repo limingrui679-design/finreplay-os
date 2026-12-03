@@ -32,3 +32,5 @@ python examples/issuer_equity/study.py --out /tmp/apple-share-bridge
 ```
 
 FinReplay TimeVault stores 120 public facts with their economic period, filing date, source accession and page. All twelve snapshots use the conservative day-after-filing availability rule. Each forecast checks that the current accession is invisible immediately before its cutoff and present at the cutoff. The [filing manifest](filings.json) includes the official SEC document, EDGAR index, PDF host and content hash. The [extractor](extract.py) can rebuild the facts from the six annual and six Q3 PDFs with `--raw /tmp/apple-filings --fetch`. Only derived facts and references are included here.
+
+[Annual attribution of diluted EPS changes](../../comparisons/eps-attribution.csv). In FY2023, lower earnings contributed −$0.175 per share and the lower diluted share denominator contributed +$0.196. The positive denominator contribution includes all influences on weighted-average diluted shares. The input bridge traces each filing value to its source.

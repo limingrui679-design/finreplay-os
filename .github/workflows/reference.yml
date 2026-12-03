@@ -13,3 +13,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r comparisons/requirements.txt
       - run: python -m comparisons.check
+      - name: Reconcile changes in diluted EPS to earnings and the share denominator
+        run: |
+          python -m comparisons.eps_attribution > "$RUNNER_TEMP/comparison.csv"
+          diff -u comparisons/eps-attribution.csv "$RUNNER_TEMP/comparison.csv"

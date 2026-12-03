@@ -21,6 +21,12 @@ Quantitative researchers can use the same workflow to audit a backtest, and risk
 
 [Explore the share-value assumptions](https://limingrui679-design.github.io/finreplay-os/) · [PDF-to-XBRL cross-check](comparisons/README.md)
 
+## Which part of the EPS change came from earnings?
+
+The issuer study attributes each change in diluted earnings per share to changes in net income and weighted-average diluted shares. It averages both orders for changing the two inputs so their contributions sum to the unrounded EPS change. Each annual bridge is checked against the change in Apple’s as-filed, rounded EPS.
+
+From FY2022 to FY2023 the earnings contribution was −$0.175 per share, while the diluted-share denominator contributed +$0.196. The two offset to a +$0.021 change before rounding. All five annual bridges reconcile to the reported changes within one cent per share. The denominator includes the combined effects reflected in diluted shares. [All five EPS bridges](comparisons/eps-attribution.csv) · [Filed inputs and reconciliation](examples/issuer_equity/README.md)
+
 ## Three-minute offline demo
 
 The flagship demo runs from seven byte-locked official-source facts bundled in the package. It

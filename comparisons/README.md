@@ -21,3 +21,11 @@ Install the reference environment with `python -m pip install -r comparisons/req
 [Fixed Companyfacts Parquet snapshot](https://huggingface.co/datasets/DenyTranDFW/edgar_xbrl_companyfacts/resolve/e4088db1b10363c29719508935991a851587d17c/Facts_UsGaap.parquet) · [Original filings](../examples/issuer_equity/filings.json). To rebuild the small extract, run `python -m comparisons.extract_xbrl /path/to/Facts_UsGaap.parquet` from the repository root. Full-source SHA-256 is checked before extraction.
 
 [Upstream project](https://github.com/duckdb/duckdb) · [Upstream source snapshot inspected](https://github.com/duckdb/duckdb/tree/027bf36400d6d3288c8271b51298f42819478ecf)
+
+### Which part of the EPS change came from earnings?
+
+Rebuild the [published results](eps-attribution.csv) from the repository root.
+
+```sh
+python -m comparisons.eps_attribution
+```
