@@ -1,6 +1,6 @@
 # Reference comparison
 
-DuckDB joins as-filed financial statement values from the project’s PDF evidence with US-GAAP Companyfacts values from a separately distributed public XBRL snapshot. The match requires the original filing accession, same period end, correct duration, GAAP concept and reporting unit.
+DuckDB reads the public XBRL extract. The offline reconciliation checks each row against the issuer’s filing accession, exact fiscal start and end, GAAP tag, unit and scale before comparing amounts with decimal arithmetic. It derives the expected facts from the PDF ledger and rejects missing or duplicate rows. The annual and third-quarter year-to-date windows use Apple’s fiscal calendar ending on the last Saturday of September.
 
 [Measured comparison](results.csv) · [Implementation](benchmark.py) · [XBRL rows](xbrl.csv)
 

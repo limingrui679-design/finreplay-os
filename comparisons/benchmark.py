@@ -1,37 +1,73 @@
-"""Join as-filed PDF and public XBRL values in DuckDB using their fiscal and unit keys."""
+"""Reconcile every eligible PDF fact with the filing identity and fiscal context of its XBRL fact."""
 
+import csv
+import json
+from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
 
 import duckdb
 
+from .extract_xbrl import TAGS
 
-def measure():
-    case = Path("examples/issuer_equity")
-    connection = duckdb.connect()
-    result = connection.execute(
-        """
-        SELECT x.key, x.metric, x.gaap_tag, x.accession,
-               CAST(f.value AS DECIMAL(30,6)) AS pdf_value,
-               CAST(x.xbrl_value AS DECIMAL(30,6)) / x.scale AS xbrl_in_pdf_units
-          FROM read_csv_auto(?, all_varchar=true) f
-          JOIN read_csv_auto(?) x ON x.key=f.key AND x.metric=f.metric
-             AND CAST(x."end" AS DATE)=CAST(f.period AS DATE)
-         ORDER BY x.key, x.metric
-    """,
-        [str(case / "facts.csv"), "comparisons/xbrl.csv"],
-    ).fetchall()
+CASE = Path(__file__).resolve().parents[1] / "examples/issuer_equity"
+PDF_UNITS = {"USD": "USD_millions", "shares": "thousand_shares", "USD/shares": "USD_per_share"}
+
+
+def fiscal_start(year):
+    # Apple's fiscal year ends on the last Saturday of September (10-K, Note 1).
+    september_end = date(year - 1, 9, 30)
+    last_saturday = september_end - timedelta(days=(september_end.weekday() - 5) % 7)
+    return (last_saturday + timedelta(days=1)).isoformat()
+
+
+def measure(xbrl=Path(__file__).with_name("xbrl.csv")):
+    filings = {f["key"]: f for f in json.loads((CASE / "filings.json").read_text())}
+    with (CASE / "facts.csv").open() as source:
+        # The pinned mirror predates the 2026 10-K. Its 2026 Q3 filing is available.
+        expected = {
+            (r["key"], r["metric"]): r
+            for r in csv.DictReader(source)
+            if r["metric"] in TAGS and r["key"] != "2026"
+        }
     rows = []
-    for key, metric, tag, accession, pdf, xbrl in result:
-        if abs(float(pdf) - xbrl) > 1e-6:
-            raise ValueError((key, metric, pdf, xbrl))
-        rows.append([key, metric, tag, accession, format(float(pdf), ".6f"), format(xbrl, ".6f")])
-    if len(rows) != len({(r[0], r[1]) for r in rows}) or not rows:
-        raise ValueError("Missing or repeated evidence")
+    with duckdb.connect() as db:
+        records = db.execute(
+            'SELECT key, metric, accession, gaap_tag, start, "end", xbrl_unit, scale, xbrl_value FROM read_csv(?, all_varchar=true) ORDER BY key, metric',
+            [str(xbrl)],
+        ).fetchall()
+    for key, metric, accession, tag, start, end, unit, scale, value in records:
+        fact = expected.pop((key, metric), None)
+        if fact is None:
+            raise ValueError(f"Unexpected or repeated evidence for {key}/{metric}")
+        filing = filings[key]
+        expected_tag, expected_unit, expected_scale = TAGS[metric]
+        if (accession, tag, start, end, unit, int(scale)) != (
+            filing["accession"],
+            expected_tag,
+            fiscal_start(filing["year"]),
+            filing["as_of"],
+            expected_unit,
+            expected_scale,
+        ):
+            raise ValueError(f"Wrong filing context for {key}/{metric}")
+        if (fact["form"], fact["filed"], fact["period"], fact["unit"]) != (
+            filing["form"],
+            filing["filed"],
+            end,
+            PDF_UNITS[unit],
+        ):
+            raise ValueError(f"PDF context disagrees for {key}/{metric}")
+        pdf, normalized = Decimal(fact["value"]), Decimal(value) / expected_scale
+        if pdf != normalized:
+            raise ValueError(f"Values disagree for {key}/{metric}: {pdf}, {normalized}")
+        rows.append([key, metric, tag, accession, format(pdf, ".6f"), format(normalized, ".6f")])
+    if expected:
+        raise ValueError(f"Missing evidence: {sorted(expected)}")
     return ["filing", "metric", "gaap_tag", "accession", "reported_pdf", "standardised_xbrl"], rows
 
 
 if __name__ == "__main__":
-    import csv
     import sys
 
     columns, records = measure()
