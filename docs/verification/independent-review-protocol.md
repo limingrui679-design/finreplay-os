@@ -81,6 +81,18 @@ command outputs outside the source tree. Output hashes in the public record allo
 without forcing publication of machine paths, usernames, or unrelated environment data. The lock
 narrows dependency drift; it does not authenticate packages or replace a method review.
 
+## Capture a bounded run
+
+Once the fresh-environment baseline passes, run the target on your own machine. This command retains your exact command, exit code, revision, operating system, Python version, lock hash, both output streams and their hashes. It archives the tested commit and hashes that archive. Use a new directory outside the checkout for each attempt.
+
+```bash
+.venv/bin/python scripts/capture_bounded_review.py timevault-revision-boundary ../finreplay-first-run
+```
+
+Open `capture.json` alongside `stdout.log` and `stderr.log`. The command returns the target's exit status and preserves evidence from failed targets. Read the logs before sharing them; they can contain local paths. The four bounded targets in the table above are available in the command’s help. For the full SEC reprocessing route or a custom target, retain the same evidence while following its own instructions.
+
+After the issue is resolved, repeat the command on the resolving revision with a second output directory. Use the two captures to fill the reproduction and recheck sections of your review. Add your own observations, issue analysis, qualifications and attestation. A capture contains no identity or sign-off and stays outside the completed-record catalog.
+
 ## Issue and resolution rules
 
 A qualifying issue must be specific enough to reproduce or inspect. Examples include a future
