@@ -1,0 +1,9 @@
+accession,period_end,months,report,metric,display_unit,displayed_value
+0000320193-26-000026,2026-09-26,12,R3.htm,net_income,USD_millions,"$ 132,175"
+0000320193-26-000026,2026-09-26,12,R3.htm,eps,USD_per_share,"$ 8.98"
+0000320193-26-000026,2026-09-26,12,R3.htm,basic_average,thousand_shares,"14,661,935"
+0000320193-26-000026,2026-09-26,12,R3.htm,diluted_average,thousand_shares,"14,720,306"
+0000320193-26-000026,2026-09-26,12,R8.htm,sbc,USD_millions,"13,789"
+0000320193-26-000026,2026-09-26,12,R8.htm,cfo,USD_millions,"145,097"
+0000320193-26-000026,2026-09-26,12,R8.htm,capex,USD_millions,"(9,041)"
+0000320193-26-000026,2026-09-26,12,R8.htm,cash_repurchase,USD_millions,"(86,390)"

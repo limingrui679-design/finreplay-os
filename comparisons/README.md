@@ -6,9 +6,15 @@ DuckDB reads the public XBRL extract. The offline reconciliation checks each row
 
 ## Result
 
-All 46 available matching values across 11 filings agree after scaling shares and dollars. The mirror supplies no matching FY2026 annual record. The FY2026 annual calculations continue to use the original 10-K pages and the existing independent Decimal reconciliation.
+All 46 available matching values across 11 filings agree after scaling shares and dollars. The mirror supplies no matching FY2026 annual record. A separate SEC-rendered statement check covers eight FY2026 annual facts.
 
 The public extract carries the GAAP tag, duration, unit multiplier and accession for every comparison. It distinguishes fiscal-year repurchase cash outflows from subsequent share cover counts, and makes it possible to reproduce the check without downloading the full mirror.
+
+### FY2026 annual filing
+
+Apple filed Form 10-K for September 26, 2026 on November 3, 2026, accession 0000320193-26-000026. The SEC index identifies the inline filing and extracted XBRL instance. The eight additional observations were collected from the first annual column of the SEC-rendered XBRL statements on December 3, 2026. Each row identifies the statement, unit and displayed value, including parentheses on cash outflows. [SEC filing index](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm) · [Operations (R3)](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/R3.htm) · [Cash flows (R8)](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/R8.htm)
+
+Run `python -m comparisons.sec_rendered` to compare the [eight archived statement cells](sec-rendered-fy2026.csv) with the page-located PDF facts. The check covers net income, diluted EPS, basic and diluted weighted-average shares, operating cash flow, share-based compensation, capital expenditure and repurchase spending. This is agreement between two representations of the same filing. The 46 mirror observations have separate provenance. Raw FY2026 instance bytes and a full Companyfacts snapshot are outside this eight-cell extract.
 
 ## Reproduce
 
