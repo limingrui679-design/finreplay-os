@@ -29,5 +29,5 @@ class FilingContextTests(unittest.TestCase):
                     writer = csv.DictWriter(f, fieldnames=source[0])
                     writer.writeheader()
                     writer.writerows(rows)
-                with self.assertRaises(ValueError):
+                with self.assertRaises(ValueError):  # noqa: PT027 - stdlib-only reference test
                     measure(path)

@@ -1,4 +1,4 @@
-"""Reconcile every eligible PDF fact with the filing identity and fiscal context of its XBRL fact."""
+"""Check PDF and XBRL values against their filing and fiscal context."""
 
 import csv
 import json
@@ -21,7 +21,10 @@ def fiscal_start(year):
     return (last_saturday + timedelta(days=1)).isoformat()
 
 
-def measure(xbrl=Path(__file__).with_name("xbrl.csv")):
+XBRL = Path(__file__).with_name("xbrl.csv")
+
+
+def measure(xbrl=XBRL):
     filings = {f["key"]: f for f in json.loads((CASE / "filings.json").read_text())}
     with (CASE / "facts.csv").open() as source:
         # The pinned mirror predates the 2026 10-K. Its 2026 Q3 filing is available.
@@ -33,7 +36,9 @@ def measure(xbrl=Path(__file__).with_name("xbrl.csv")):
     rows = []
     with duckdb.connect() as db:
         records = db.execute(
-            'SELECT key, metric, accession, gaap_tag, start, "end", xbrl_unit, scale, xbrl_value FROM read_csv(?, all_varchar=true) ORDER BY key, metric',
+            'SELECT key, metric, accession, gaap_tag, start, "end", xbrl_unit,'
+            " scale, xbrl_value"
+            " FROM read_csv(?, all_varchar=true) ORDER BY key, metric",
             [str(xbrl)],
         ).fetchall()
     for key, metric, accession, tag, start, end, unit, scale, value in records:
