@@ -34,7 +34,9 @@ jobs:
           python -m pip install -r requirements-dev.lock
           python -m pip install -e . --no-deps
       - name: Reconcile issuer shares and replay as-filed valuation evidence
-        run: python examples/issuer_equity/verify.py
+        run: |
+          python examples/issuer_equity/verify.py
+          test -z "$(git status --porcelain -- examples/issuer_equity)"
       - name: Verify exact Python dependency lock
         run: python scripts/verify_python_dependency_lock.py
       - name: Lint
