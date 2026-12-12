@@ -1,0 +1,55 @@
+# Apple share forecasts
+
+[**Live Demo**](https://finreplay-evidence.limingrui2.chatgpt.site/) · [Desktop](screens/desktop.png) · [Mobile](screens/mobile.png) · [Verification workflow](../.github/workflows/product.yml)
+
+### How much did the new filing help?
+
+1. Select **FY2026**. The reported Q3 balance is the common starting point for the two daily rates. Repeating last year's Q4 pace misses the final balance by **6.758 million shares**. Using the current year’s pace misses by **21.938 million**.
+2. Switch to **FY2024**. The current pace misses by **3.794 million**, compared with **7.666 million** for prior Q4. The current pace wins three years out of five. See the [five paired results](../showcase/decision-audit.csv).
+3. Open a filing on the timeline. Compare the date of the evidence with the reporting period. The closing filing supplies the outcome. Each annual and Q3 forecast uses the information at its own origin.
+4. Expand the replay catalogue, search for `SVB` and open a case to inspect its evidence and download a ReplayPack.
+
+The ledger highlights the smallest absolute error across **all four methods**. The chart at the top isolates the two forecasts that hold the Q3 balance and forecast horizon fixed. Each daily rate is multiplied by days left in the target fiscal year. Net reductions in shares carry a negative sign.
+
+## From evidence to the screen
+
+```mermaid
+flowchart TD
+    A["SEC filings and balance histories"] --> B["Annual and Q3 forecasts"]
+    B --> C["Year-end holdout and paired errors"]
+    C --> D["Five-year filing timeline"]
+    D --> E["Ledger, comparisons and SEC links"]
+    F["30 source scenarios"] --> G["Replay search and downloads"]
+```
+
+[Dated filings](../examples/issuer_equity/filings.json) · [Pace comparison](../comparisons/pace_transfer.py) · [Forecast controls](../web/app/forecast.tsx)
+
+The numerical check reconciles 20 errors and 15 dated references with the original filing ledger. The browser changes all five years, checks 20 displayed estimates and errors, resolves all 30 case pages plus Docs and Capabilities, and tests the search and replay flow. The dated source snapshot remains available for reproducing the older engine run.
+
+## Reproduce the public build
+
+Run from the repository root with Python 3.12, Node.js 22, Bash and Google Chrome. The research checks use the committed public data and run offline.
+
+```sh
+python3 -B product/rebuild.py
+python3 -B product/manifest.py
+npm ci --prefix product --ignore-scripts
+npm ci --prefix web
+npm --prefix web run build
+bash product/check.sh
+```
+
+The browser runs at 320, 390, 768, 1024 and 1440 pixels. The mobile and desktop runs exercise every decision control in the main study. Screenshots and the JSON report stay under `product/.artifacts/`.
+
+Compare an existing release with the current checkout using `PRODUCT_URL=https://finreplay-evidence.limingrui2.chatgpt.site node product/browser.mjs`. The test fetches each public file and compares its bytes against the local copy. The [release manifest](https://finreplay-evidence.limingrui2.chatgpt.site/studies/release.json) identifies the study revision and gives SHA-256 digests for the runtime inputs and public data. The manifest excludes itself.
+
+After an intentional study refresh, run `python3 product/rebuild.py --write`, review the changes, refresh digests with `python3 product/manifest.py --record` and repeat the checks. The default commands leave published inputs untouched.
+
+<details>
+<summary>Desktop and phone previews</summary>
+
+[![Forecast error for Apple at the end of five fiscal years](screens/desktop.png)](https://finreplay-evidence.limingrui2.chatgpt.site/)
+
+<img src="screens/mobile.png" alt="Apple share forecasts on a phone" width="310">
+
+</details>

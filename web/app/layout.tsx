@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./research.css";
 
 const title = "FinReplay OS · Evidence before confidence";
-const description = "A public read-only view of point-in-time replay evidence, thirty boundary cases, billion-row scale, and explicit claim limits.";
+const description = "Replay Apple’s year-end share forecasts using the filings available at each date. Explore 30 historical cases, compare results and download the evidence.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://finreplay-evidence.limingrui2.chatgpt.site"),

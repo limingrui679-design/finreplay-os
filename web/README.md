@@ -1,5 +1,9 @@
 # FinReplay OS public evidence site
 
+[**Live Demo**](https://finreplay-evidence.limingrui2.chatgpt.site/) · [Rebuild the study and test the interface](../product/)
+
+Replay FY2026 and FY2024. The two pace forecasts reverse order when the filing changes.
+
 This directory contains the read-only public evidence surface for FinReplay OS.
 It summarizes the currently reproducible repository evidence without presenting
 internal validation as external adoption, domain review, or production use.

@@ -116,7 +116,7 @@ test("ships complete method, dimension, and pathway metadata for every case", as
     await readFile(new URL("../data/scenarios.json", import.meta.url), "utf8"),
   );
   const source = await readFile(
-    new URL("../../src/finreplay/resources/scenario-explorer.json", import.meta.url),
+    new URL("./fixtures/scenario-explorer.json", import.meta.url),
   );
   const sourceCatalog = JSON.parse(source.toString("utf8"));
   const sourceCatalogHash = sourceCatalog.catalog_sha256;
@@ -201,13 +201,13 @@ test("ships a self-hashed capability catalog bound to the scenario catalog", asy
   );
   const packagedCatalog = JSON.parse(
     await readFile(
-      new URL("../../src/finreplay/resources/capability-catalog.json", import.meta.url),
+      new URL("./fixtures/capability-catalog.json", import.meta.url),
       "utf8",
     ),
   );
   const scenarioCatalog = JSON.parse(
     await readFile(
-      new URL("../../src/finreplay/resources/scenario-catalog.json", import.meta.url),
+      new URL("./fixtures/scenario-catalog.json", import.meta.url),
       "utf8",
     ),
   );

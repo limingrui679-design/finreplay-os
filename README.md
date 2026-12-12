@@ -2,7 +2,11 @@
 
 Reconstruct what a financial analyst knew when a filing arrived. FinReplay keeps the reporting period and the public release date separately, then rebuilds a decision from the records available at that date.
 
-[Open the evidence studio](https://finreplay-evidence.limingrui2.chatgpt.site/) · [Replay Apple’s forecasts](https://limingrui679-design.github.io/finreplay-os/) · [Three-minute offline demo](HANDBOOK.md#three-minute-offline-demo)
+[**Live Demo**](https://finreplay-evidence.limingrui2.chatgpt.site/) · [Architecture and checks](product/) · [Mobile view](product/screens/mobile.png) · [Replay Apple’s forecasts](https://limingrui679-design.github.io/finreplay-os/) · [Three-minute offline demo](HANDBOOK.md#three-minute-offline-demo)
+
+**Apple share forecasts.** Replay FY2026 and FY2024. The two pace forecasts reverse order when the filing changes.
+
+[![Forecast error for Apple at the end of five fiscal years](product/screens/desktop.png)](https://finreplay-evidence.limingrui2.chatgpt.site/)
 
 ![Absolute errors of three Apple closing-share forecasts at the same fiscal year ends](showcase/comparison.png)
 
