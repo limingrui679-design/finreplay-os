@@ -10,7 +10,8 @@
     <link rel="icon" href="data:," />
     <title>What did the Q3 filing add? · FinReplay OS</title>
     <link rel="stylesheet" href="style.css" />
-  </head>
+  <link rel="stylesheet" href="decision-audit.css" />
+</head>
   <body>
     <header>
       <strong>FinReplay OS</strong
@@ -24,7 +25,9 @@
         Replay Apple’s closing-share forecasts from two filing dates, then
         measure each forecast against the same fiscal year-end balance.
       </p>
-      <section class="board">
+      <nav class="audit-jump" aria-label="Choose a question"><a href="#existing-comparison">Compare the scenarios</a><a href="#decision-audit">Compare forecasts from the same filing date ↓</a></nav>
+<div id="existing-comparison"></div>
+<section class="board">
         <div class="controls">
           <label
             >Target fiscal year<select data-field="target_fy">
@@ -67,7 +70,21 @@
           ><a href="previous/">Share valuation assumptions</a>
         </div>
       </section>
-    </main>
+    <section id="decision-audit" aria-labelledby="audit-title">
+      <h2 id="audit-title">Does the current pace beat last year&#x27;s fourth quarter?</h2>
+      <p>At each Q3 filing, anchor every forecast to the newly disclosed share balance. Carry forward either the current year-to-date daily pace, the preceding Q4 net share movement scaled to the remaining days, or the balance itself. Compare against the same subsequently disclosed year-end balance.</p>
+      <div class="audit-filters"><label>Target fiscal year<select data-audit-filter></select></label></div>
+      <h3 data-audit-live aria-live="polite">FY2026</h3>
+      <p data-audit-interpretation></p>
+      <div class="audit-detail"><div><p>absolute error in millions of Apple shares</p><div data-audit-chart></div></div><dl></dl></div>
+      <nav class="audit-links" aria-label="Evidence for this comparison">
+        <a href="decision-audit.csv">All 5 results (CSV)</a>
+        <a href="https://github.com/limingrui679-design/finreplay-os/blob/main/examples/issuer_equity/filings.json">SEC filing accession ledger</a>
+        <a href="https://github.com/limingrui679-design/finreplay-os/blob/main/comparisons/pace_transfer.py">Reproduce the calculation</a>
+      </nav>
+      <script type="application/json">{"default": "FY2026", "bars": ["hold_error_m|Hold Q3 balance", "seasonal_error_m|Previous Q4 pace", "ytd_error_m|Current YTD pace"], "record": ["issued|Q3 filing date", "prior_year_close_filed|Prior close publicly filed", "days_left|Days to target", "prior_q4_days|Days in previous Q4", "prior_q4_forecast_m|Seasonal forecast (millions)", "realized_m|Filed balance (millions)"]}</script>
+    </section>
+</main>
     <footer>
       <a href="https://github.com/limingrui679-design/finreplay-os"
         >GitHub repository</a
@@ -76,5 +93,6 @@
       >
     </footer>
     <script src="explorer.js" defer></script>
-  </body>
+  <script src="decision-audit.js" defer></script>
+</body>
 </html>

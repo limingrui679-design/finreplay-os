@@ -14,6 +14,10 @@ For FY2025, the annual forecast missed by 89.75 million shares. Holding the Q3 b
 
 [Five paired revisions](comparisons/forecast-updates.csv) · [As-filed inputs and original forecasts](examples/issuer_equity/README.md) · [Share valuation assumptions](https://limingrui679-design.github.io/finreplay-os/previous/) · [PDF-to-XBRL reconciliation](comparisons/README.md)
 
+## Does the current pace beat last year's fourth quarter?
+
+A season-matched Q4 pace beat the current year-to-date share pace in FY2022 and FY2026. In FY2026 their errors were 6.758 and 21.938 million shares, respectively. Current pace was more accurate in the other three years; both use the same balance and forecast horizon. [Inspect the comparison](https://limingrui679-design.github.io/finreplay-os/#decision-audit) · [Reproduce](comparisons/pace_transfer.py)
+
 ## Reproduce
 
 ```sh
