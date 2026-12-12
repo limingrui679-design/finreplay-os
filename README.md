@@ -1,59 +1,27 @@
 # FinReplay OS
 
-[![Verify](https://github.com/limingrui679-design/finreplay-os/actions/workflows/verify.yml/badge.svg)](https://github.com/limingrui679-design/finreplay-os/actions/workflows/verify.yml)
-[![Security](https://github.com/limingrui679-design/finreplay-os/actions/workflows/security.yml/badge.svg)](https://github.com/limingrui679-design/finreplay-os/actions/workflows/security.yml)
-[![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB.svg)](https://www.python.org/)
-[![License: Apache--2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Release: v0.2.0a1](https://img.shields.io/badge/release-v0.2.0a1-6f42c1.svg)](https://github.com/limingrui679-design/finreplay-os/releases/tag/v0.2.0a1)
-[![Evidence site](https://img.shields.io/badge/evidence-live-20c997.svg)](https://finreplay-evidence.limingrui2.chatgpt.site/)
+Reconstruct what a financial analyst knew when a filing arrived. FinReplay keeps the reporting period and the public release date separately, then rebuilds a decision from the records available at that date.
 
-**Reconstruct what a financial analyst could have known on the day of a decision.**
+[Open the evidence studio](https://finreplay-evidence.limingrui2.chatgpt.site/) · [Replay Apple’s forecasts](https://limingrui679-design.github.io/finreplay-os/) · [Three-minute offline demo](HANDBOOK.md#three-minute-offline-demo)
 
-Economic statistics are revised, and filings reach the public at different times. A backtest that uses today’s figures can give a historical analyst information they never had. FinReplay OS stores both the period a fact describes and the date it became available. Set a decision date to replay a case against the records available at that point.
+![Absolute errors of three Apple closing-share forecasts at the same fiscal year ends](showcase/comparison.png)
 
-The Silicon Valley Bank example runs seven analysis engines on seven archived SEC facts. It produces a ReplayPack containing the source references, calculations and report. A second analyst can rebuild the same package offline and compare its file hashes. [Run the SVB replay](#three-minute-offline-demo)
+## Did the Q3 filing improve the forecast?
 
-![FinReplay evidence explorer](web/public/og.png)
+Five paired fiscal-year targets put the earlier annual forecast, the share count actually reported at Q3, and a Q3 forecast of remaining issuance and repurchases on the same scale. The Q3 bridge reduced absolute error against the annual forecast in all five historical comparisons. Holding the newly reported Q3 balance alone increased error in three of the five.
 
-Quantitative researchers can use the same workflow to audit a backtest, and risk teams can trace a historical conclusion to the release or filing that supported it. [Project governance](docs/project-governance.md)
+For FY2025, the annual forecast missed by 89.75 million shares. Holding the Q3 balance reduced the error to 83.46 million. Incorporating the new activity pace reduced it to 3.23 million. Every comparison uses the same subsequently filed year-end balance.
 
-**Single-issuer equity research.** Follow six years of Apple repurchases and employee issuance from the filing footnotes to a per-share valuation. The study reconciles all six annual balances and checks eleven forecasts against later filings. [Read the research and replay the figures](examples/issuer_equity/README.md)
+[Five paired revisions](comparisons/forecast-updates.csv) · [As-filed inputs and original forecasts](examples/issuer_equity/README.md) · [Share valuation assumptions](https://limingrui679-design.github.io/finreplay-os/previous/) · [PDF-to-XBRL reconciliation](comparisons/README.md)
 
-[Explore the share-value assumptions](https://limingrui679-design.github.io/finreplay-os/) · [PDF-to-XBRL cross-check](comparisons/README.md)
+## Reproduce
 
-## Which part of the EPS change came from earnings?
-
-The issuer study attributes each change in diluted earnings per share to changes in net income and weighted-average diluted shares. It averages both orders for changing the two inputs so their contributions sum to the unrounded EPS change. Each annual bridge is checked against the change in Apple’s as-filed, rounded EPS.
-
-From FY2022 to FY2023 the earnings contribution was −$0.175 per share, while the diluted-share denominator contributed +$0.196. The two offset to a +$0.021 change before rounding. All five annual bridges reconcile to the reported changes within one cent per share. The denominator includes the combined effects reflected in diluted shares. [All five EPS bridges](comparisons/eps-attribution.csv) · [Filed inputs and reconciliation](examples/issuer_equity/README.md)
-
-## Three-minute offline demo
-
-The flagship demo runs from seven byte-locked official-source facts bundled in the package. It
-makes no network request and creates a verified HTML/JSON/Markdown ReplayPack plus a deterministic
-ZIP.
-
-```bash
-git clone https://github.com/limingrui679-design/finreplay-os.git
-cd finreplay-os
-python3.12 -m venv .venv
-.venv/bin/pip install -e .
-.venv/bin/finreplay demo svb-2023 --offline --open
+```sh
+python examples/issuer_equity/verify.py
+python -m comparisons.forecast_updates
 ```
 
-Expected terminal fields include `demo_complete=true`, `offline=true`, `engines=7`, the trace ID,
-the pack SHA-256, and the local report path. To recheck the recorded identity without keeping an
-output directory:
-
-```bash
-.venv/bin/finreplay scenario verify svb-2023
-```
-
-The command must reproduce pack hash
-`c62c22dcbd15e29592a10811117a565d2bf9bee34877a4fbcbf24994383efd35`.
-The [v0.2.0a1 prerelease](https://github.com/limingrui679-design/finreplay-os/releases/tag/v0.2.0a1)
-also provides the verified wheel, source distribution, and `SHA256SUMS` generated by the release
-workflow.
+The offline SVB replay ships as a source-linked ReplayPack. The [user handbook](HANDBOOK.md) covers all ten capability paths, the CLI and Python API, the validation protocols and the release evidence.
 
 ## What is implemented
 
@@ -70,218 +38,9 @@ The [acceptance matrix](docs/verification/acceptance-matrix.md) defines each com
 [public claim registry](verification/claims/public-claims.json) binds headline counts to committed
 machine evidence and scans public text for a bounded set of inflated claims.
 
-## Explore by capability
+<details>
+<summary>Interpret the replay evidence</summary>
 
-FinReplay ships a machine-readable capability map so readers can start with a decision question
-instead of treating 30 scenarios as an undifferentiated gallery. Every path is labelled:
+Public-data cases are not clients; historical replays are not live trading. Simulated P&L is not investment performance. Tests and hashes prove internal behavior, not source authenticity or real-world impact.
 
-| Scope | Meaning | Example paths |
-|---|---|---|
-| `direct` | Implemented code and committed evidence support the capability | Point-in-time data, statistical falsification, decision and risk, systems delivery |
-| `transferable` | The method is demonstrated here; adjacent-domain practice is not | Public-policy evidence boundaries |
-| `boundary_only` | The cases show what cannot be inferred | Behavioral mechanisms; population and place claims |
-
-```bash
-finreplay capability list
-finreplay capability list --scope direct
-finreplay capability show decision-risk
-finreplay scenario explain svb-2023
-finreplay scenario pathways
-```
-
-Use the generated [capability map](docs/capability-map.md), the packaged
-`capability-catalog.json`, or the public
-[capability explorer](https://finreplay-evidence.limingrui2.chatgpt.site/capabilities) to inspect
-all ten capability paths. The explorer is deployed in Sites version 4 and is bound to the exact
-validated `web/` source tree by the self-hashed deployment receipt. The map is deliberately
-school-neutral: relevance to health, behavior, policy, or place does not become a claim of
-clinical, intervention, public-client, or spatial work.
-The separate [scenario explorer](docs/scenario-explorer.md) records a primary method, decision
-question, ten overlapping analytical dimensions, five cross-case pathways, and the complete
-3-boundary / 8-evaluation-only / 19-breach outcome composition. Those tags organize existing
-ReplayPacks; they do not add results or strengthen a capability scope.
-
-## Seven connected engines
-
-1. **TimeVault** stores bitemporal facts and answers “what was knowable then?”
-2. **TrialCourt** records preregistration, all trials, leakage checks, and multiplicity attacks.
-3. **MarketTwin** models evidence-graded institution, security, issuer, and fund relationships.
-4. **ShockCompiler** expresses observed, bounded, counterfactual, and adversarial shocks.
-5. **ExecutionLab** models cost, latency, queue, liquidity, capacity, and failure envelopes.
-6. **CapitalAllocator** applies robust allocation constraints, reversal thresholds, and value of
-   information.
-7. **ReplayStudio** compiles and verifies human- and machine-readable ReplayPacks.
-
-```mermaid
-flowchart LR
-    A["Official release or locked archive"] --> B["TimeVault point-in-time lock"]
-    B --> C["Adversarial research engines"]
-    C --> D["ReplayStudio"]
-    D --> E["Verified ReplayPack"]
-    B -. "temporally ineligible" .-> X["Fail closed"]
-    C -. "unsupported claim" .-> X
-```
-
-## CLI map
-
-```text
-finreplay adapter list|show|fetch|validate
-finreplay scenario list|show|explain|pathways|run|verify
-finreplay capability list|show
-finreplay replaypack build|verify|open
-finreplay evidence verify [--all-scenarios]
-finreplay demo [SCENARIO] --offline [--open]
-```
-
-Examples:
-
-```bash
-# See the formal live-validation catalog and its temporal boundaries.
-finreplay adapter list
-finreplay adapter list --historical-only
-
-# Inspect or run any packaged scenario without network access.
-finreplay scenario show bls-cpi-2023
-finreplay scenario explain bls-cpi-2023
-finreplay scenario pathways
-finreplay scenario run bls-cpi-2023 ./out/bls-cpi --archive ./out/bls-cpi.zip
-
-# Validate catalogs quickly, or reproduce all 30 scenario hashes.
-finreplay evidence verify
-finreplay evidence verify --all-scenarios
-```
-
-`adapter fetch` currently provides a packaged generic parameter contract for
-`fdic.bankfind.financials`; the remaining adapters expose source-specific Python APIs. This limit is
-reported explicitly instead of pretending that incompatible upstream query models share one safe
-generic parameter set.
-
-### Decide whether to wait for a revision
-
-How much does one extra quarter of information improve a real-output contraction flag? The [release-timing case](examples/release_timing/README.md) learns when to defer from matured GDP vintages. Across 195 held-out quarters it records five disagreements with the later reference and seven delays, versus six disagreements for immediate issuance and four for delaying all 195. The [cost explorer](web/public/release-timing.html) identifies two exact preference thresholds. Retraining has the lowest observed loss for delay costs strictly between 1/176 and 1/7 of one disagreement. The CLI returns every boundary, tie and deferred quarter.
-
-## Formal adapters versus scenario connectors
-
-The two surfaces are intentionally separate:
-
-- The **formal live-adapter catalog** records 30 current live validations. Only 3 are presently
-  marked historical-replay eligible; a successful current response does not backdate its values.
-- The **offline scenario catalog** records 30 bounded research cases and bundles only the exact
-  locked inputs used by their counted proofs. Some cases use scenario-specific archive connectors
-  that are not silently added to the capped formal-adapter total.
-
-See the [catalog and eligibility matrix](docs/catalog-matrix.md), [adapter authoring guide](docs/adapter-authoring.md),
-and [scenario authoring guide](docs/scenario-authoring.md).
-
-## Python API
-
-```python
-from pathlib import Path
-
-from finreplay.catalog import (
-    find_capability,
-    find_scenario,
-    load_adapter_catalog,
-    run_scenario,
-)
-
-entry = find_scenario("svb-2023")
-result = run_scenario(
-    entry.slug,
-    Path("out/svb-2023"),
-    archive=Path("out/svb-2023.zip"),
-)
-assert result.receipt.pack_sha256 == entry.pack_sha256
-
-historical = [
-    adapter.adapter_id
-    for adapter in load_adapter_catalog().adapters
-    if adapter.historical_replay_eligible
-]
-
-decision_risk = find_capability("decision-risk")
-assert "svb-2023" in decision_risk.scenario_slugs
-```
-
-More runnable material is in [`examples/`](examples/) and the
-[quickstart](docs/quickstart.md). Evidence labels are defined in
-[`docs/evidence-labels.md`](docs/evidence-labels.md). The
-[system overview](docs/architecture/system-overview.md) shows how sources, engines, ReplayPacks,
-catalogs, the CLI, and the public explorer remain connected without sharing claim authority.
-
-## Development
-
-Python 3.11 and 3.12 are tested.
-
-The complete contributor gate is one command after setup:
-
-```bash
-make bootstrap
-make verify
-```
-
-The expanded commands remain available for CI diagnosis:
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/pip install --upgrade 'pip==26.2.1'
-.venv/bin/pip install -r requirements-dev.lock
-.venv/bin/pip install -e . --no-deps
-.venv/bin/python scripts/verify_python_dependency_lock.py
-.venv/bin/python scripts/build_user_catalogs.py --check
-.venv/bin/python scripts/build_public_replaypack_downloads.py --check
-.venv/bin/python scripts/build_public_claim_registry.py --check
-.venv/bin/ruff check .
-.venv/bin/mypy src tests scripts
-.venv/bin/pytest --cov=finreplay --cov-report=term-missing
-.venv/bin/python scripts/verify_scenario_catalog.py
-.venv/bin/python scripts/validate_independent_review_records.py
-.venv/bin/python scripts/scan_tracked_secrets.py
-.venv/bin/python -m pip_audit --local
-npm run lint --prefix web
-npm test --prefix web
-npm audit --prefix web
-```
-
-The same gates run in GitHub Actions on Python 3.11 and 3.12, with a separate locked Node 22 site
-build. The tracked Python development lock pins the exact direct and transitive environment; CI
-installs it on both supported Python lines before running the gates. The repository also checks
-distribution installation, dependency changes, dependency vulnerabilities, CodeQL findings, and
-committed secrets. See
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for the pull-request path and [`ROADMAP.md`](ROADMAP.md) for
-bounded next steps.
-
-## Independent review
-
-Independent review is still pending. A qualified reviewer can use the
-[review protocol](docs/verification/independent-review-protocol.md) and open a bounded
-[independent-review report](https://github.com/limingrui679-design/finreplay-os/issues/new?template=independent-review.yml).
-An issue, form submission, passing schema, or maintainer-run reproduction does not by itself close
-that gate.
-
-## Truth boundaries
-
-- `observed`, `reported`, `extracted`, `inferred`, and `simulated` remain distinct labels.
-- Economic time and knowledge/availability time are separate fields.
-- A revised current value cannot silently replace a historical vintage.
-- Public-data cases are not clients; historical replays are not live trading.
-- Simulated P&L is not investment performance.
-- Tests and hashes prove internal behavior, not source authenticity or real-world impact.
-- Missing microstructure or exposure data produces bounds, not fabricated precision.
-- The public deployment receipt is time-bounded availability evidence, not continuous uptime,
-  adoption, or user-impact evidence.
-
-## Research and investment disclaimer
-
-FinReplay OS is research software. It does not provide investment, legal, accounting, or risk
-management advice and does not connect to brokerage execution by default.
-
-## License and citation
-
-Code is released under [Apache-2.0](LICENSE). Dataset licenses and redistribution rules are
-source-specific; a connector does not grant a right to redistribute upstream data. Cite the
-software using [`CITATION.cff`](CITATION.cff).
-
-### Replay several information vintages together
-
-`finreplay vintage-panel facts.duckdb --cutoff 2023-03-01T00:00:00Z --cutoff 2023-05-01T00:00:00Z` shows the payload and source version known at each cutoff. The SDK equivalent is `TimeVault.records_at_cutoffs(...)`. One DuckDB statement constructs half-open availability intervals per logical fact and joins them to the decision dates. A revision replaces its predecessor exactly at its availability time. Empty snapshots stay visible; the default point-in-time source restrictions apply.
+</details>

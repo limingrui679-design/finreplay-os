@@ -1,0 +1,7 @@
+# Five historical appearances of the public CFTC Socrata response SHA-256.
+# Each entry is bound to one commit, file, line, and rule.
+7ee074de60ad7d297316f7189087052a400d670f:docs/scenarios/cftc-tff-2026.md:generic-api-key:29
+68d8d0cff78ab859bf6e13019563f37f866c52a2:scenarios/cftc-tff-2026/event-lock.json:generic-api-key:39
+68d8d0cff78ab859bf6e13019563f37f866c52a2:scenarios/cftc-tff-2026/input-lock.json:generic-api-key:54
+68d8d0cff78ab859bf6e13019563f37f866c52a2:scenarios/cftc-tff-2026/input-lock.json:generic-api-key:149
+68d8d0cff78ab859bf6e13019563f37f866c52a2:src/finreplay/scenarios/cftc_open_interest_boundary.py:generic-api-key:44

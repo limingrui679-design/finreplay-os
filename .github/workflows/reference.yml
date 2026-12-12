@@ -22,3 +22,9 @@ jobs:
         run: |
           python -m unittest comparisons.test_sec_rendered
           python -m comparisons.sec_rendered
+      - name: Match annual and Q3 forecasts against identical outcomes
+        run: |
+          python -m unittest comparisons.test_forecast_updates
+          python -m comparisons.forecast_updates > "$RUNNER_TEMP/forecast-updates.csv"
+          diff -u comparisons/forecast-updates.csv "$RUNNER_TEMP/forecast-updates.csv"
+          cmp comparisons/forecast-updates.csv showcase/forecast-updates.csv
