@@ -17,7 +17,7 @@ cyclonedx-python-lib==11.12.0
 defusedxml==0.7.1
 docutils==0.23
 duckdb==1.5.5
-filelock==4.2.1
+filelock==4.3.0
 h11==0.16.0
 httpcore==1.0.9
 httpx==0.28.1
