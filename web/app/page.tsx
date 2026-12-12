@@ -75,7 +75,7 @@ export default function Home() {
     <main className="fr-home" id="top">
       <a className="skip-link" href="#forecast">Skip to forecast</a>
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="FinReplay OS home">
+        <a className="wordmark" href="#top" title="FinReplay OS home">
           <span className="wordmark-mark" aria-hidden="true">FR</span>
           <span>FinReplay OS</span>
         </a>
@@ -87,7 +87,7 @@ export default function Home() {
           <a href="#scale">Scale</a>
           <a href="#review">Review</a>
         </nav>
-        <div className="fr-tools"><Link className="fr-header-link" href="/docs">Docs</Link><a data-repo="code" href="https://github.com/limingrui679-design/finreplay-os/tree/main/web" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div className="fr-tools"><Link className="fr-header-link" href="/docs">Docs</Link><a data-repo="code" href="https://github.com/limingrui679-design/finreplay-os/tree/main/web" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </header>
       <Forecast />
 

@@ -20,6 +20,17 @@ const methods = [
 export default function Forecast() {
   const [index, setIndex] = useState(years.length - 1);
   const current = years[index];
+  const [omitted, setOmitted] = useState("2023");
+  const mean = (col: number, exclude: string) => {
+    const group = years.filter((x) => x.year !== exclude);
+    return group.reduce((sum, x) => sum + x.errors[col], 0) / group.length;
+  };
+  const groups = [
+    { name: "All five years", period: "" },
+    { name: "Without FY" + omitted, period: omitted },
+  ];
+  const reverses = (mean(2, "") - mean(3, "")) * (mean(2, omitted) - mean(3, omitted)) < 0;
+
   const [, , , seasonal] = current.errors,
     pace = current.errors[2];
   const winner = seasonal < pace ? 3 : 2;
@@ -70,7 +81,6 @@ export default function Forecast() {
                 aria-pressed={i === index}
                 onClick={() => setIndex(i)}
                 aria-label={
-                  "FY" +
                   r.year +
                   ", this year’s pace " +
                   n(r.errors[2]) +
@@ -119,6 +129,52 @@ export default function Forecast() {
           Download all five comparisons
         </a>
       </div>
+      <section className="fr-sensitivity" aria-labelledby="sensitivity">
+        <div>
+          <p className="fr-kicker">One year at a time</p>
+          <h2 id="sensitivity">How much does one year matter?</h2>
+          <p>
+            Hold both forecasts fixed and leave one year out of the average. Which pace has the
+            smaller mean absolute error?
+          </p>
+          <label>
+            Test another year
+            <select value={omitted} onChange={(ev) => setOmitted(ev.target.value)}>
+              {years.map((r) => (
+                <option key={r.year} value={r.year}>
+                  Omit FY{r.year}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="fr-pair-stats">
+          <p>Mean absolute error · million shares</p>
+          {groups.map((g) => (
+            <div key={g.name}>
+              <strong>{g.name}</strong>
+              {["Year to date", "Prior Q4"].map((x, j) => (
+                <div key={x} className="fr-score">
+                  <span>{x}</span>
+                  <i aria-hidden="true">
+                    <i style={{ width: (mean(j + 2, g.period) / 30) * 100 + "%" }} />
+                  </i>
+                  <b data-mae>{n(mean(j + 2, g.period))}</b>
+                </div>
+              ))}
+            </div>
+          ))}
+          <p aria-live="polite">
+            Without FY{omitted},{" "}
+            <strong>
+              {mean(2, omitted) < mean(3, omitted) ? "the current pace" : "the prior Q4 pace"}
+            </strong>{" "}
+            has lower error.{" "}
+            {reverses ? "This reverses the five-year ranking." : "The five-year ranking holds."}{" "}
+            Five annual observations leave the comparison sensitive to a single year.
+          </p>
+        </div>
+      </section>
       <section id="filings" className="fr-ledger">
         <div className="fr-heading">
           <div>

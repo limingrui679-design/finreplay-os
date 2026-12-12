@@ -48,6 +48,16 @@ async function files(p) {
     );
 }
 async function fin(p, w, m) {
+  const studies = read("share-study");
+  for (const row of studies) {
+    await p.getByLabel("Test another year").selectOption(row.year);
+    await render(p);
+    const expected = [studies, studies.filter((x) => x.year !== row.year)].flatMap((list) =>
+      [2, 3].map((col) => (list.reduce((s, x) => s + x.errors[col], 0) / list.length).toFixed(3)),
+    );
+    assert.deepEqual(await p.locator("[data-mae]").allTextContents(), expected);
+  }
+  m.omissions = studies.length;
   const data = read("share-study"),
     val = (k) => p.locator("[data-stat=" + k + "]").textContent();
   const fmt = (x) =>

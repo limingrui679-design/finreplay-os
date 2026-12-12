@@ -11,6 +11,10 @@
 
 The ledger highlights the smallest absolute error across **all four methods**. The chart at the top isolates the two forecasts that hold the Q3 balance and forecast horizon fixed. Each daily rate is multiplied by days left in the target fiscal year. Net reductions in shares carry a negative sign.
 
+## Sensitivity to the evaluation period
+
+Use **Test another year** to omit one fiscal year at a time. Both methods always use the same remaining targets. The average absolute error favors the year-to-date rate over five years, but the ordering reverses without FY2023. Each omission is a sensitivity check on a small historical sample. The original forecasts and filing cutoffs stay fixed.
+
 ## From evidence to the screen
 
 ```mermaid
