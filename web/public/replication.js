@@ -273,6 +273,53 @@ const spec = {
     },
   ],
 };
+const guide = {
+  label: "What happens without the biggest years?",
+  actions: [
+    [0, 0, "Mean error"],
+    [1, 0, "Median error"],
+    [7, 0, "FY 2020"],
+    [6, 0, "FY 2021"],
+  ],
+  data: {
+    1: {
+      tests: 15,
+      pace_wins: 15,
+      minimum_gap_bp: 10.6512,
+      years_removed_at_minimum: [2020],
+      maximum_gap_bp: 19.592414,
+    },
+    2: {
+      tests: 105,
+      pace_wins: 105,
+      minimum_gap_bp: 4.15738,
+      years_removed_at_minimum: [2020, 2021],
+      maximum_gap_bp: 21.575818,
+    },
+    3: {
+      tests: 455,
+      pace_wins: 455,
+      minimum_gap_bp: 2.323005,
+      years_removed_at_minimum: [2020, 2021, 2022],
+      maximum_gap_bp: 23.641592,
+    },
+    4: {
+      tests: 1365,
+      pace_wins: 1365,
+      minimum_gap_bp: 0.430104,
+      years_removed_at_minimum: [2020, 2021, 2022, 2023],
+      maximum_gap_bp: 26.003347,
+    },
+    5: {
+      tests: 3003,
+      pace_wins: 3001,
+      minimum_gap_bp: -1.429283,
+      years_removed_at_minimum: [2019, 2020, 2021, 2022, 2023],
+      maximum_gap_bp: 28.648872,
+    },
+  },
+  groups: [],
+};
 const host = document.querySelector("#follow-up");
 const enc = (s) =>
   String(s).replace(
@@ -386,14 +433,29 @@ function mount(origin, idx = 0, ref = 0) {
   document.body.append(d);
   const options = (labels) =>
     labels.map((v, i) => `<option value="${i}">${enc(v)}</option>`).join("");
+  const viewOptions = guide.groups.length
+    ? guide.groups
+        .map(
+          ([label, from, to]) =>
+            `<optgroup label="${enc(label)}">${spec.views
+              .slice(from, to)
+              .map((v, n) => `<option value="${n + from}">${enc(v.name)}</option>`)
+              .join("")}</optgroup>`,
+        )
+        .join("")
+    : options(spec.views.map((v) => v.name));
   d.innerHTML = `<div class="rp-head"><span>${enc(spec.tag)}</span><button type="button" data-rp="close" autofocus>Close <span aria-hidden="true">×</span></button></div>
  <div class="rp-body">
  <h2 id="replica-title">${enc(spec.title)}</h2><p class="rp-find">${enc(spec.answer)}</p>
+ <div class="rp-jumps" role="group" aria-label="${enc(guide.label)}">
+ <strong>${enc(guide.label)}</strong>
+ ${guide.actions.map(([, , name], i) => `<button type="button" data-jump="${i}">${enc(name)}</button>`).join("")}</div>
  <div class="rp-tools">
- <label ${spec.views.length < 2 ? "hidden" : ""}>${enc(spec.filter)}<select data-rp="slice">${options(spec.views.map((v) => v.name))}</select></label>
+ <label ${spec.views.length < 2 ? "hidden" : ""}>${enc(spec.filter)}<select data-rp="slice">${viewOptions}</select></label>
  <label>Compare against<select data-rp="ref"></select></label>
  <button data-rp="reset" type="button">Reset comparison</button>
  </div>
+ <div class="rp-cue" role="status" aria-atomic="true"><strong></strong><span></span></div>
  <div class="rp-results">
  <section aria-labelledby="rp-caption"><h3 id="rp-caption">${enc(spec.metric)}</h3>
  <p class="rp-key"></p>
@@ -419,6 +481,53 @@ function mount(origin, idx = 0, ref = 0) {
   const draw = () => {
     if (plot.clientWidth > 0) plot.innerHTML = chart(rows, ref, plot.clientWidth, false, cur.name);
   };
+
+  function describePair() {
+    if (idx >= 2) {
+      const delta = rows[0][1] - rows[1][1];
+      return [
+        cur.name + " · current pace vs holding Q3",
+        (delta === 0
+          ? "The two forecasts tied."
+          : "Current pace " +
+            (delta > 0 ? "cut" : "raised") +
+            " absolute error by " +
+            num(Math.abs(delta), 2) +
+            " bp.") +
+          " Check the Q3 and annual reports below. Each share count uses Class A equivalents.",
+      ];
+    }
+    const one = guide.data["1"],
+      four = guide.data["4"],
+      five = guide.data["5"];
+    return idx === 0
+      ? [
+          "Does one year drive the average?",
+          "Current pace kept its lead in every single-year omission. It was smallest without FY" +
+            one.years_removed_at_minimum[0] +
+            " (" +
+            num(one.minimum_gap_bp, 2) +
+            " bp). It also led in all " +
+            num(four.tests, 0) +
+            " ways of removing four years.",
+        ]
+      : [
+          "A different answer for a typical year",
+          "Holding Q3 had the lower median error. The mean ranking flipped in only " +
+            num(five.tests - five.pace_wins, 0) +
+            " of " +
+            num(five.tests, 0) +
+            " five-year omissions. The biggest reversal came from dropping FY2019–23. These overlapping tests reuse the same 15 years.",
+        ];
+  }
+  const jumps = [...d.querySelectorAll("[data-jump]")];
+  jumps.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        const [slice, base] = guide.actions[i];
+        update(slice, base);
+      }),
+  );
   function update(index, choice) {
     idx = index;
     cur = spec.views[idx];
@@ -438,6 +547,13 @@ function mount(origin, idx = 0, ref = 0) {
     pick.innerHTML = options(rows.map((r) => r[0]));
     pick.value = String(ref);
     const [label, base] = rows[ref];
+    const [headline, reading] = describePair();
+    dom(d, ".rp-cue strong").textContent = headline;
+    dom(d, ".rp-cue span").textContent = reading;
+    jumps.forEach((b, i) => {
+      const [slice, base] = guide.actions[i];
+      b.setAttribute("aria-pressed", String(idx === slice && ref === base));
+    });
     el("base").textContent = label;
     el("list").innerHTML = rows
       .map(
@@ -481,7 +597,7 @@ function mount(origin, idx = 0, ref = 0) {
         ci?.[1],
         rows[ref][0],
         +(v - rows[ref][1]).toFixed(9),
-        spec.unit === "%" ? "pp" : spec.unit,
+        unit === "%" ? "pp" : unit.trim(),
         detail,
         spec.sourceUrl,
       ]),

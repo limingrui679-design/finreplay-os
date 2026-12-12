@@ -62,7 +62,7 @@
     "public/replaypacks/treasury-curve-2023.zip": "250c9b4ff92149d77160087e4a77bd3465b3089bab4dafecd399ee44087a6a48",
     "public/replaypacks/treasury-tga-2023.zip": "02e85631e09a9f1cc761b1ea9d842b43dbe5b5afd1bbdf08791d8c144800d345",
     "public/replaypacks/western-alliance-2023.zip": "a6950e7d70b90de118aa1b25c41556e0486215061561e0c2b027989415437806",
-    "public/replication.js": "b4c3a762ee64c6167a9980a564107d11075fed249b80fd27dddce28c59214e48",
+    "public/replication.js": "aaa4b7b63975d125460fd6e992c65e7d80ca0f90858bde1c45c919fd58f3b351",
     "public/replication.json": "1d5fe286e5a7eed81de12eddc65ef4d9d3dbabb74d177577fde4e49c60e923e1",
     "public/review/finreplay-os-18087f8.zip": "f18290adc4f225c68a60d9556878d5c0ddba14c26b658b5b629f0f45238eab5c",
     "public/review/finreplay-review-manifest.json": "432ba3517ad3a5189dee89ddaf566afa4be4c701957c59dd9e505ef459913af5",
@@ -70,7 +70,7 @@
     "public/studies/forecast-updates.csv": "6630b46d77fbdfb3268250c8ce3a112da1bff268b84f8cba87b38cf882e2afe9",
     "public/studies/forecasts.csv": "13b12f70d9208287a4bc09c6a1158146a78b77ddfc385e7fa4e947bfd158ed3f",
     "public/studies/seasonality.csv": "262d47354f2b3298f3aa1aaf3353a0e9f9a0ddd2fd631e16ab2eb2ea3da053e8",
-    "public/study.css": "d0785f5866cad172386d7a97dac6a76ea8e9ecf01ef96f7061fa296f1b8fe047",
+    "public/study.css": "98d2ce9cafdce26a871eec24d54963dd063b79a82929b19125821338505cc553",
     "public/study.js": "33b5fe57d809ede68393a2cac6435ed55f68568d963abde02d088d2154441265"
   }
 }
