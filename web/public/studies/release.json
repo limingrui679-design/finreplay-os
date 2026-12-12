@@ -10,11 +10,11 @@
     "app/forecast.tsx": "e4371a274609f22a6616bf403fcbb4ee2652e215574acd32098503dd685b45b0",
     "app/globals.css": "53dee6ed62d86c6c543ccfc7b5097ea33bb563995e31d65915ae49c67ce1c1dc",
     "app/layout.tsx": "5eb9c6232b4879f9aa7c7a94081fab9509ee8cb293e7b623374379e7dbb2d244",
-    "app/page.tsx": "4bd38d12eb3bc22cf09e9b4b0b76ce8981533af624d37f6e1137ae232644db84",
+    "app/page.tsx": "24899ebaca279dc92e2c1ff0b9abcf573d16870bddc8966375bace61083df08d",
     "app/replays/[slug]/page.tsx": "7ead9e8e4d4c3870b4cda10ee8a393fb5a20b3768c44bacbb70d8590f5bbe079",
     "app/research.css": "2efc7063dc3b4451609d294eaa56b7b05082fa91d84a9ce624d7b594d524ed85",
     "app/share-study.json": "7798bfe1d734cfd480bfd436a76fe27de2741d293a62582dbd847d3f8d9dad9b",
-    "app/validation-study.tsx": "d89c1548ba991ff103b4726135c1c341b93ea3d83478c27ed6a1c1aaacac8325",
+    "app/validation-study.tsx": "f2bd4eb0cd82f86bbc6f5ed6928235aeaf727ca1aaefaed494d4604ea58cf8bd",
     "data/capabilities.json": "44b58a85e1cf63b927a5c2d0aed02d178d341da62f82799a15ed41b8e9171dde",
     "data/scenarios.json": "ad214f9e067f4ae7f3b23338b24ad4c6445e5eac18709372aa873db69676ec7a",
     "lib/capabilities.ts": "7d2e5c5d519b8333b8e361629d06f22679607bb51309a2f249be573ea118dfc4",
@@ -68,7 +68,7 @@
     "public/studies/forecast-updates.csv": "6630b46d77fbdfb3268250c8ce3a112da1bff268b84f8cba87b38cf882e2afe9",
     "public/studies/forecasts.csv": "13b12f70d9208287a4bc09c6a1158146a78b77ddfc385e7fa4e947bfd158ed3f",
     "public/studies/seasonality.csv": "262d47354f2b3298f3aa1aaf3353a0e9f9a0ddd2fd631e16ab2eb2ea3da053e8",
-    "public/study.css": "f5242de9981f4f3d9f363bc48a9ebd4b1c245700bee5fe1ca7a2763dfb73aa3b",
-    "public/study.js": "0518023494914479c9385ce5af91d7450e55868f1b1c5fd17fb62ea51f951f0f"
+    "public/study.css": "1560a4f3e5561b706b236332d7d5d81e96e9a545cc00685ca7c67c72f20576e4",
+    "public/study.js": "2882d8a0c8430a8adf97a28e3326454b5f4d5779b4a9bf54d9a909db7cb482a2"
   }
 }

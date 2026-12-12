@@ -13,6 +13,10 @@ export function ValidationStudy() {
     <>
       {" "}
       <link rel="stylesheet" href="/study.css" />{" "}
+      <div id="study-pending" popover="auto">
+        <span role="status">Opening study…</span>
+        <a href="?study=rounding">Reload study</a>
+      </div>
       <section className="study-shelf" aria-labelledby="study-entry">
         <img
           loading="lazy"
@@ -29,7 +33,13 @@ export function ValidationStudy() {
             Apple years. For Microsoft in the same fiscal years, only two wins survive uncertainty
             from rounded disclosures.
           </p>
-          <button type="button" data-study-open="entry" aria-haspopup="dialog">
+          <button
+            type="button"
+            data-study-open="entry"
+            popoverTarget="study-pending"
+            popoverTargetAction="show"
+            aria-haspopup="dialog"
+          >
             Explore the evidence
           </button>
         </div>

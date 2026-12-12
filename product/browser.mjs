@@ -1,4 +1,4 @@
-import checkStudy from "./validation/browser.mjs";
+import checkStudy, { coldStart } from "./validation/browser.mjs";
 import { chromium } from "playwright";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -182,6 +182,7 @@ async function fin(p, w, m) {
     } else {
       await Promise.all(viewports.map(visit));
     }
+    if (!live) result.coldStart = await coldStart(browser, base);
   } finally {
     await browser.close();
   }
