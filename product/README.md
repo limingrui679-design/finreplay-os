@@ -57,3 +57,9 @@ After an intentional study refresh, run `python3 product/rebuild.py --write`, re
 <img src="screens/mobile.png" alt="Apple share forecasts on a phone" width="310">
 
 </details>
+
+## Would the same rule work for Microsoft?
+
+At the third quarter, projecting the current pace beats holding the balance in all five Apple years. For Microsoft in the same fiscal years, only two wins survive uncertainty from rounded disclosures.
+
+[Open the comparison](https://finreplay-evidence.limingrui2.chatgpt.site/?study=rounding) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)

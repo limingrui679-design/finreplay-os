@@ -3,7 +3,7 @@ import "./globals.css";
 import "./research.css";
 
 const title = "FinReplay OS · Evidence before confidence";
-const description = "Replay Apple’s year-end share forecasts using the filings available at each date. Explore 30 historical cases, compare results and download the evidence.";
+const description = "Replay Apple and Microsoft share forecasts from dated disclosures, test rounding sensitivity and explore 30 historical cases.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://finreplay-evidence.limingrui2.chatgpt.site"),
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     title,
     description,
-    images: [{ url: "/og.png", width: 1731, height: 909, alt: "FinReplay OS public read-only evidence" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Current pace versus holding the balance. At the third quarter, projecting the current pace beats holding the balance in all five Apple years. For Microsoft in the same fiscal years, only two wins survive uncertainty from rounded disclosures." }],
   },
   twitter: {
     card: "summary_large_image",

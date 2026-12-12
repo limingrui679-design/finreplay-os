@@ -1,0 +1,158 @@
+{
+  "name": "FinReplay OS",
+  "key": "fin",
+  "ink": "#38562a",
+  "pale": "#eef5e5",
+  "bg": "#142820",
+  "accent": "#d4f64c",
+  "headline": "How many wins survive rounding?",
+  "context": "FY2022–26  /  Q3 forecasts",
+  "cap": "Current pace versus holding the balance",
+  "nav": "Issuer check",
+  "repo": "https://github.com/limingrui679-design/finreplay-os/tree/main/product/validation",
+  "tag": "Apple and Microsoft · Archived quarterly releases",
+  "title": "Would the same rule work for Microsoft?",
+  "lead": "At the third quarter, projecting the current pace beats holding the balance in all five Apple years. For Microsoft in the same fiscal years, only two wins survive uncertainty from rounded disclosures.",
+  "source": "Apple SEC filings and Microsoft quarterly releases · fiscal years through 2026",
+  "method": "Use the share count available at each release, forecast year-end, then open the later filing. Perturb the reported inputs and target within their rounding cells. Count a win only when the comparison survives that precision check.",
+  "scope": "Fiscal calendars differ. A shared fiscal-year label compares comparable stages of reporting. Multiple forecasts can share an annual outcome. The two issuers do not establish a rule for the whole market.",
+  "views": [
+    {
+      "id": "rounding",
+      "label": "Rounding",
+      "axis": "Clear wins for current pace over holding",
+      "unit": "years out of five",
+      "note": "Third-quarter forecasts for FY2022–26. An ambiguous comparison counts as no clear win.",
+      "question": "How often can you call a winner?",
+      "read": "Microsoft reports shares in millions. Rounding makes three of the five recent comparisons inconclusive. Apple reports more precise counts.",
+      "rows": [
+        [
+          "Apple",
+          5,
+          null,
+          null,
+          "0 unclear · 0 favour holding"
+        ],
+        [
+          "Microsoft",
+          2,
+          null,
+          null,
+          "3 unclear · 0 favour holding"
+        ]
+      ],
+      "goal": 4,
+      "step": 1,
+      "precision": 0,
+      "direction": "ge"
+    },
+    {
+      "id": "apple",
+      "label": "Apple",
+      "axis": "Apple annual forecast error",
+      "unit": "basis points",
+      "note": "FY2022–26. Average absolute error relative to the share count at Q3.",
+      "question": "Which rule travels across years?",
+      "read": "The current pace has the smallest average error in this window. The leave-one-year comparison on the main page shows how 2023 affects the ranking.",
+      "rows": [
+        [
+          "Hold balance",
+          66.97684,
+          null,
+          null,
+          "Mean absolute error 103.080 million shares"
+        ],
+        [
+          "Current pace",
+          9.31474,
+          null,
+          null,
+          "Mean absolute error 14.439 million shares"
+        ],
+        [
+          "Prior Q4 pace",
+          14.52454,
+          null,
+          null,
+          "Mean absolute error 22.476 million shares"
+        ]
+      ],
+      "goal": 10,
+      "step": 0.5,
+      "precision": 2,
+      "direction": "le"
+    },
+    {
+      "id": "microsoft",
+      "label": "Microsoft",
+      "axis": "Microsoft annual forecast error",
+      "unit": "basis points",
+      "note": "FY2022–26. Absolute error relative to Q3 shares, averaged over five years.",
+      "question": "What changes with a new issuer?",
+      "read": "The pace estimate has the smallest average error. A precision check asks the stricter question of how often its advantage can be resolved in individual years.",
+      "rows": [
+        [
+          "Hold balance",
+          7.23031,
+          null,
+          null,
+          "Mean absolute error 5.400 million shares"
+        ],
+        [
+          "Current pace",
+          3.22089,
+          null,
+          null,
+          "Mean absolute error 2.404 million shares"
+        ],
+        [
+          "Prior Q4 pace",
+          7.25594,
+          null,
+          null,
+          "Mean absolute error 5.400 million shares"
+        ]
+      ],
+      "goal": 5,
+      "step": 0.5,
+      "precision": 2,
+      "direction": "le"
+    },
+    {
+      "id": "release-timing",
+      "label": "Release timing",
+      "axis": "Microsoft current-pace error by forecast quarter",
+      "unit": "million shares",
+      "note": "Eleven fiscal years. Each year contributes one forecast to each horizon.",
+      "question": "Does the reporting date matter?",
+      "read": "The later release has more information about the same annual target. Compare methods at a common horizon and avoid treating the three forecasts as independent.",
+      "rows": [
+        [
+          "Quarter 1",
+          26.36759,
+          null,
+          null,
+          "6 clear wins over holding · 2 unclear"
+        ],
+        [
+          "Quarter 2",
+          16.2253,
+          null,
+          null,
+          "6 clear wins over holding · 3 unclear"
+        ],
+        [
+          "Quarter 3",
+          5.98534,
+          null,
+          null,
+          "7 clear wins over holding · 4 unclear"
+        ]
+      ],
+      "goal": 8,
+      "step": 0.5,
+      "precision": 2,
+      "direction": "le"
+    }
+  ]
+}

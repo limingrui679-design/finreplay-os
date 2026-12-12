@@ -1,5 +1,6 @@
 "use client";
 
+import { ValidationStudy } from "./validation-study";
 import Forecast from "./forecast";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -87,9 +88,10 @@ export default function Home() {
           <a href="#scale">Scale</a>
           <a href="#review">Review</a>
         </nav>
-        <div className="fr-tools"><Link className="fr-header-link" href="/docs">Docs</Link><a data-repo="code" href="https://github.com/limingrui679-design/finreplay-os/tree/main/web" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div className="fr-tools"><button type="button" className="study-trigger" data-study-open="head" aria-haspopup="dialog" aria-label="Open study · Would the same rule work for Microsoft?"><svg viewBox="0 0 22 18" aria-hidden="true" width="19" height="18"><path d="M2 4h17M4 9h11M8 14h12" stroke="currentColor" strokeWidth="1.6"/><path d="M12 1v6M7 6v6M17 11v6" stroke="currentColor" strokeWidth="3"/></svg>Study</button><Link className="fr-header-link" href="/docs">Docs</Link><a data-repo="code" href="https://github.com/limingrui679-design/finreplay-os/tree/main/web" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </header>
       <Forecast />
+      <ValidationStudy />
 
       <section className="replay-section" id="replays" aria-labelledby="replays-title">
         <div className="section-heading replay-heading">

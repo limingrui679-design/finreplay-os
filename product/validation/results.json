@@ -1,0 +1,850 @@
+{
+  "methods": [
+    "hold",
+    "pace",
+    "seasonal"
+  ],
+  "apple_sha256": "d746adc7d65becb43467856620446de9eb167ce513f44c4e8fba2a84f4845cbb",
+  "microsoft_sha256": "cde4e70bea1f92d23481d7ee0c78e298ae3ee19f9912b498c8e309b4608cf049",
+  "summary": [
+    {
+      "issuer": "AAPL",
+      "q": 3,
+      "sample": "all",
+      "n": 5,
+      "mae_m": [
+        103.0798,
+        14.43866,
+        22.4756
+      ],
+      "mean_error_bp": [
+        66.97684,
+        9.31474,
+        14.52454
+      ],
+      "pace_beats_hold": 5,
+      "ties": 0,
+      "precision_counts": {
+        "hold": 0,
+        "pace": 5,
+        "unclear": 0
+      }
+    },
+    {
+      "issuer": "MSFT",
+      "q": 1,
+      "sample": "all",
+      "n": 11,
+      "mae_m": [
+        47.72727,
+        26.36759,
+        26.80915
+      ],
+      "mean_error_bp": [
+        61.57644,
+        34.24193,
+        34.77476
+      ],
+      "pace_beats_hold": 6,
+      "ties": 1,
+      "precision_counts": {
+        "hold": 3,
+        "pace": 6,
+        "unclear": 2
+      }
+    },
+    {
+      "issuer": "MSFT",
+      "q": 2,
+      "sample": "all",
+      "n": 11,
+      "mae_m": [
+        30,
+        16.2253,
+        22.86232
+      ],
+      "mean_error_bp": [
+        38.8822,
+        21.11098,
+        29.63246
+      ],
+      "pace_beats_hold": 6,
+      "ties": 1,
+      "precision_counts": {
+        "hold": 2,
+        "pace": 6,
+        "unclear": 3
+      }
+    },
+    {
+      "issuer": "MSFT",
+      "q": 3,
+      "sample": "all",
+      "n": 11,
+      "mae_m": [
+        15.81818,
+        5.98534,
+        10.72727
+      ],
+      "mean_error_bp": [
+        20.56405,
+        7.80864,
+        13.98701
+      ],
+      "pace_beats_hold": 10,
+      "ties": 1,
+      "precision_counts": {
+        "hold": 0,
+        "pace": 7,
+        "unclear": 4
+      }
+    },
+    {
+      "issuer": "MSFT",
+      "q": 3,
+      "sample": "FY2022-26",
+      "n": 5,
+      "mae_m": [
+        5.4,
+        2.40389,
+        5.4
+      ],
+      "mean_error_bp": [
+        7.23031,
+        3.22089,
+        7.25594
+      ],
+      "pace_beats_hold": 4,
+      "ties": 1,
+      "precision_counts": {
+        "hold": 0,
+        "pace": 2,
+        "unclear": 3
+      }
+    }
+  ],
+  "rows": [
+    {
+      "issuer": "AAPL",
+      "fy": 2022,
+      "q": 3,
+      "cutoff": "2022-07-30",
+      "target_release": "2022-10-28",
+      "target_m": 15943.425,
+      "forecast_m": [
+        16095.378,
+        15984.90867,
+        15965.222
+      ],
+      "error_m": [
+        151.953,
+        41.48367,
+        21.797
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "AAPL",
+      "fy": 2023,
+      "q": 3,
+      "cutoff": "2023-08-05",
+      "target_release": "2023-11-03",
+      "target_m": 15550.061,
+      "forecast_m": [
+        15647.868,
+        15551.81198,
+        15495.915
+      ],
+      "error_m": [
+        97.807,
+        1.75098,
+        54.146
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "AAPL",
+      "fy": 2024,
+      "q": 3,
+      "cutoff": "2024-08-03",
+      "target_release": "2024-11-01",
+      "target_m": 15116.786,
+      "forecast_m": [
+        15222.259,
+        15112.99167,
+        15124.452
+      ],
+      "error_m": [
+        105.473,
+        3.79433,
+        7.666
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "AAPL",
+      "fy": 2025,
+      "q": 3,
+      "cutoff": "2025-08-02",
+      "target_release": "2025-10-31",
+      "target_m": 14773.26,
+      "forecast_m": [
+        14856.722,
+        14770.034,
+        14751.249
+      ],
+      "error_m": [
+        83.462,
+        3.226,
+        22.011
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "AAPL",
+      "fy": 2026,
+      "q": 3,
+      "cutoff": "2026-08-01",
+      "target_release": "2026-11-03",
+      "target_m": 14532.259,
+      "forecast_m": [
+        14608.963,
+        14554.19733,
+        14525.501
+      ],
+      "error_m": [
+        76.704,
+        21.93833,
+        6.758
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2016,
+      "q": 1,
+      "cutoff": "2015-10-23",
+      "target_release": "2016-07-19",
+      "target_m": 7808,
+      "forecast_m": [
+        7986,
+        7863.8913,
+        7757.16484
+      ],
+      "error_m": [
+        178,
+        55.8913,
+        50.83516
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2017,
+      "q": 1,
+      "cutoff": "2016-10-21",
+      "target_release": "2017-07-20",
+      "target_m": 7708,
+      "forecast_m": [
+        7784,
+        7712.78261,
+        7606.64964
+      ],
+      "error_m": [
+        76,
+        4.78261,
+        101.35036
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2018,
+      "q": 1,
+      "cutoff": "2017-10-27",
+      "target_release": "2018-07-19",
+      "target_m": 7677,
+      "forecast_m": [
+        7720,
+        7755.6087,
+        7644.0
+      ],
+      "error_m": [
+        43,
+        78.6087,
+        33.0
+      ],
+      "precision_winner": "hold"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2019,
+      "q": 1,
+      "cutoff": "2018-10-25",
+      "target_release": "2019-07-18",
+      "target_m": 7643,
+      "forecast_m": [
+        7680,
+        7688.90217,
+        7637.0
+      ],
+      "error_m": [
+        37,
+        45.90217,
+        6.0
+      ],
+      "precision_winner": "hold"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2020,
+      "q": 1,
+      "cutoff": "2019-10-24",
+      "target_release": "2020-07-22",
+      "target_m": 7571,
+      "forecast_m": [
+        7634,
+        7607.19565,
+        7596.86447
+      ],
+      "error_m": [
+        63,
+        36.19565,
+        25.86447
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2021,
+      "q": 1,
+      "cutoff": "2020-10-28",
+      "target_release": "2021-07-27",
+      "target_m": 7519,
+      "forecast_m": [
+        7564,
+        7543.22826,
+        7501.22993
+      ],
+      "error_m": [
+        45,
+        24.22826,
+        17.77007
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2022,
+      "q": 1,
+      "cutoff": "2021-10-27",
+      "target_release": "2022-07-26",
+      "target_m": 7464,
+      "forecast_m": [
+        7510,
+        7483.29348,
+        7465.0
+      ],
+      "error_m": [
+        46,
+        19.29348,
+        1.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2023,
+      "q": 1,
+      "cutoff": "2022-10-26",
+      "target_release": "2023-07-25",
+      "target_m": 7432,
+      "forecast_m": [
+        7457,
+        7436.22826,
+        7411.0
+      ],
+      "error_m": [
+        25,
+        4.22826,
+        21.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2024,
+      "q": 1,
+      "cutoff": "2023-10-25",
+      "target_release": "2024-07-30",
+      "target_m": 7434,
+      "forecast_m": [
+        7431,
+        7428.02174,
+        7405.90842
+      ],
+      "error_m": [
+        3,
+        5.97826,
+        28.09158
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2025,
+      "q": 1,
+      "cutoff": "2024-10-31",
+      "target_release": "2025-07-30",
+      "target_m": 7434,
+      "forecast_m": [
+        7436,
+        7441.93478,
+        7438.98905
+      ],
+      "error_m": [
+        2,
+        7.93478,
+        4.98905
+      ],
+      "precision_winner": "hold"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2026,
+      "q": 1,
+      "cutoff": "2025-10-30",
+      "target_release": "2026-07-29",
+      "target_m": 7427,
+      "forecast_m": [
+        7434,
+        7434.0,
+        7432.0
+      ],
+      "error_m": [
+        7,
+        7.0,
+        5.0
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2016,
+      "q": 2,
+      "cutoff": "2016-01-29",
+      "target_release": "2016-07-19",
+      "target_m": 7808,
+      "forecast_m": [
+        7925,
+        7824.1087,
+        7732.94475
+      ],
+      "error_m": [
+        117,
+        16.1087,
+        75.05525
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2017,
+      "q": 2,
+      "cutoff": "2017-01-27",
+      "target_release": "2017-07-20",
+      "target_m": 7708,
+      "forecast_m": [
+        7730,
+        7653.27174,
+        7613.64286
+      ],
+      "error_m": [
+        22,
+        54.72826,
+        94.35714
+      ],
+      "precision_winner": "hold"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2018,
+      "q": 2,
+      "cutoff": "2018-02-01",
+      "target_release": "2018-07-19",
+      "target_m": 7677,
+      "forecast_m": [
+        7705,
+        7702.04891,
+        7683.0
+      ],
+      "error_m": [
+        28,
+        25.04891,
+        6.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2019,
+      "q": 2,
+      "cutoff": "2019-01-31",
+      "target_release": "2019-07-18",
+      "target_m": 7643,
+      "forecast_m": [
+        7683,
+        7688.90217,
+        7655.0
+      ],
+      "error_m": [
+        40,
+        45.90217,
+        12.0
+      ],
+      "precision_winner": "hold"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2020,
+      "q": 2,
+      "cutoff": "2020-01-30",
+      "target_release": "2020-07-22",
+      "target_m": 7571,
+      "forecast_m": [
+        7611,
+        7579.34783,
+        7570.77901
+      ],
+      "error_m": [
+        40,
+        8.34783,
+        0.22099
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2021,
+      "q": 2,
+      "cutoff": "2021-01-27",
+      "target_release": "2021-07-27",
+      "target_m": 7519,
+      "forecast_m": [
+        7546,
+        7521.40761,
+        7506.21978
+      ],
+      "error_m": [
+        27,
+        2.40761,
+        12.78022
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2022,
+      "q": 2,
+      "cutoff": "2022-01-26",
+      "target_release": "2022-07-26",
+      "target_m": 7464,
+      "forecast_m": [
+        7500,
+        7481.30978,
+        7473.0
+      ],
+      "error_m": [
+        36,
+        17.30978,
+        9.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2023,
+      "q": 2,
+      "cutoff": "2023-01-25",
+      "target_release": "2023-07-25",
+      "target_m": 7432,
+      "forecast_m": [
+        7447,
+        7430.27717,
+        7411.0
+      ],
+      "error_m": [
+        15,
+        1.72283,
+        21.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2024,
+      "q": 2,
+      "cutoff": "2024-01-31",
+      "target_release": "2024-07-30",
+      "target_m": 7434,
+      "forecast_m": [
+        7432,
+        7432.0,
+        7416.91713
+      ],
+      "error_m": [
+        2,
+        2.0,
+        17.08287
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2025,
+      "q": 2,
+      "cutoff": "2025-01-30",
+      "target_release": "2025-07-30",
+      "target_m": 7434,
+      "forecast_m": [
+        7435,
+        7435.9837,
+        7436.98901
+      ],
+      "error_m": [
+        1,
+        1.9837,
+        2.98901
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2026,
+      "q": 2,
+      "cutoff": "2026-01-29",
+      "target_release": "2026-07-29",
+      "target_m": 7427,
+      "forecast_m": [
+        7429,
+        7424.08152,
+        7428.0
+      ],
+      "error_m": [
+        2,
+        2.91848,
+        1.0
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2016,
+      "q": 3,
+      "cutoff": "2016-04-22",
+      "target_release": "2016-07-19",
+      "target_m": 7808,
+      "forecast_m": [
+        7870,
+        7818.04727,
+        7784.0
+      ],
+      "error_m": [
+        62,
+        10.04727,
+        24.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2017,
+      "q": 3,
+      "cutoff": "2017-04-28",
+      "target_release": "2017-07-20",
+      "target_m": 7708,
+      "forecast_m": [
+        7723,
+        7694.77007,
+        7661.0
+      ],
+      "error_m": [
+        15,
+        13.22993,
+        47.0
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2018,
+      "q": 3,
+      "cutoff": "2018-04-27",
+      "target_release": "2018-07-19",
+      "target_m": 7677,
+      "forecast_m": [
+        7690,
+        7684.0219,
+        7675.0
+      ],
+      "error_m": [
+        13,
+        7.0219,
+        2.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2019,
+      "q": 3,
+      "cutoff": "2019-04-25",
+      "target_release": "2019-07-18",
+      "target_m": 7643,
+      "forecast_m": [
+        7666,
+        7662.34672,
+        7653.0
+      ],
+      "error_m": [
+        23,
+        19.34672,
+        10.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2020,
+      "q": 3,
+      "cutoff": "2020-04-30",
+      "target_release": "2020-07-22",
+      "target_m": 7571,
+      "forecast_m": [
+        7590,
+        7572.46182,
+        7567.0
+      ],
+      "error_m": [
+        19,
+        1.46182,
+        4.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2021,
+      "q": 3,
+      "cutoff": "2021-04-28",
+      "target_release": "2021-07-27",
+      "target_m": 7519,
+      "forecast_m": [
+        7534,
+        7521.71168,
+        7515.0
+      ],
+      "error_m": [
+        15,
+        2.71168,
+        4.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2022,
+      "q": 3,
+      "cutoff": "2022-04-27",
+      "target_release": "2022-07-26",
+      "target_m": 7464,
+      "forecast_m": [
+        7483,
+        7471.0438,
+        7468.0
+      ],
+      "error_m": [
+        19,
+        7.0438,
+        4.0
+      ],
+      "precision_winner": "pace"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2023,
+      "q": 3,
+      "cutoff": "2023-04-26",
+      "target_release": "2023-07-25",
+      "target_m": 7432,
+      "forecast_m": [
+        7437,
+        7428.03285,
+        7418.0
+      ],
+      "error_m": [
+        5,
+        3.96715,
+        14.0
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2024,
+      "q": 3,
+      "cutoff": "2024-04-26",
+      "target_release": "2024-07-30",
+      "target_m": 7434,
+      "forecast_m": [
+        7433,
+        7433.33091,
+        7428.0
+      ],
+      "error_m": [
+        1,
+        0.66909,
+        6.0
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2025,
+      "q": 3,
+      "cutoff": "2025-05-01",
+      "target_release": "2025-07-30",
+      "target_m": 7434,
+      "forecast_m": [
+        7434,
+        7434.0,
+        7435.0
+      ],
+      "error_m": [
+        0,
+        0.0,
+        1.0
+      ],
+      "precision_winner": "unclear"
+    },
+    {
+      "issuer": "MSFT",
+      "fy": 2026,
+      "q": 3,
+      "cutoff": "2026-04-30",
+      "target_release": "2026-07-29",
+      "target_m": 7427,
+      "forecast_m": [
+        7429,
+        7427.33942,
+        7429.0
+      ],
+      "error_m": [
+        2,
+        0.33942,
+        2.0
+      ],
+      "precision_winner": "pace"
+    }
+  ]
+}
