@@ -99,7 +99,7 @@ export default function Home() {
           <p><a href="/release-timing.html">Compare the cost of waiting for a GDP revision</a></p>
         </div>
         <div className="replay-tools">
-          <div className="filters" aria-label="Filter scenarios by family">
+          <div className="filters" role="group" aria-label="Filter scenarios by family">
             {filters.map((item) => (
               <button key={item} type="button" aria-pressed={family === item} onClick={() => setFamily(item)}>{item}</button>
             ))}

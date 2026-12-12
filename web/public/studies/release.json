@@ -10,7 +10,7 @@
     "app/forecast.tsx": "e4371a274609f22a6616bf403fcbb4ee2652e215574acd32098503dd685b45b0",
     "app/globals.css": "53dee6ed62d86c6c543ccfc7b5097ea33bb563995e31d65915ae49c67ce1c1dc",
     "app/layout.tsx": "f8e772527c5c92382f4f68952578e797ec088d3e3f8736078fa490db2b62421d",
-    "app/page.tsx": "63e48d895ad092ceb338abfef29b78fbbbb098a5b6abc493f5e6cd703dac49d9",
+    "app/page.tsx": "c9c48b2f7788d8b7d7bb3bf3433c8fa14cfeb28735f4cd51940542f80a04cefd",
     "app/replays/[slug]/page.tsx": "7ead9e8e4d4c3870b4cda10ee8a393fb5a20b3768c44bacbb70d8590f5bbe079",
     "app/research.css": "2efc7063dc3b4451609d294eaa56b7b05082fa91d84a9ce624d7b594d524ed85",
     "app/share-study.json": "7798bfe1d734cfd480bfd436a76fe27de2741d293a62582dbd847d3f8d9dad9b",

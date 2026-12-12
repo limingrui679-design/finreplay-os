@@ -14,7 +14,7 @@
       "real_user_adoption"
     ],
     "scanned_text_file_count": 192,
-    "scanned_text_set_sha256": "6a960c2002d35c0e6841894772368417e45f5021986c7d9d0448bec1863fb807",
+    "scanned_text_set_sha256": "1b7a341bd2e092ae35eb9eb813fa03936820f290db4f8139fb4f884b9949e3c4",
     "violations": []
   },
   "builder_path": "scripts/build_public_claim_registry.py",
@@ -95,7 +95,7 @@
     "sites_version_number": 4
   },
   "registry_kind": "public_claim_traceability_and_inflation_guard",
-  "registry_sha256": "c9a3858f170172e8caf65272ebd4372f27c788bffd46b5c8c3186a87e517a713",
+  "registry_sha256": "796f88f33f38289c6f4152f5f605b03abf1ee2572d1be66c069a49fe21adf7bc",
   "replaypack_surface": {
     "evidence_classes": [
       "extracted",

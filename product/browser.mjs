@@ -123,53 +123,60 @@ async function fin(p, w, m) {
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
-    await Promise.all(
-      viewports.map(async (w) => {
-        const p = await browser.newPage({
-          viewport: { width: w, height: w < 500 ? 860 : 960 },
-          acceptDownloads: true,
+    // Isolate network traffic for each public viewport. Keep build checks parallel.
+    const visit = async (w) => {
+      const p = await browser.newPage({
+        viewport: { width: w, height: w < 500 ? 860 : 960 },
+        acceptDownloads: true,
+      });
+      p.setDefaultTimeout(30000);
+      p.on("pageerror", (e) => errors.push([w, "exception", e.message.slice(0, 130)]));
+      p.on("response", (r) => {
+        if (r.url().startsWith(base) && r.status() >= 400)
+          errors.push([w, r.status(), r.url().slice(0, 140)]);
+      });
+      try {
+        const nav = await p.goto(base + "/", { waitUntil: "networkidle", timeout: 40000 });
+        assert.equal(nav.status(), 200);
+        await p.locator("h1:visible").first().waitFor();
+        const m = (result.viewports[w] = {
+          heading: await p.locator("h1:visible").first().innerText(),
         });
-        p.setDefaultTimeout(30000);
-        p.on("pageerror", (e) => errors.push([w, "exception", e.message.slice(0, 130)]));
-        p.on("response", (r) => {
-          if (r.url().startsWith(base) && r.status() >= 400)
-            errors.push([w, r.status(), r.url().slice(0, 140)]);
-        });
-        try {
-          const nav = await p.goto(base + "/", { waitUntil: "networkidle", timeout: 40000 });
-          assert.equal(nav.status(), 200);
-          await p.locator("h1:visible").first().waitFor();
-          const m = (result.viewports[w] = {
-            heading: await p.locator("h1:visible").first().innerText(),
-          });
-          await seen(p, w, "home");
-          const source = p.locator('[data-repo="code"]');
-          assert(await source.isVisible(), "Source link is hidden");
-          for (const [id, url] of Object.entries({
-            code: site.code,
-            guide: site.guide,
-            manifest: "/studies/release.json",
-          })) {
-            assert.equal(await p.locator('[data-repo="' + id + '"]').getAttribute("href"), url);
-          }
-          m.links = 3;
-          if (w === 390 || w === 1440) {
-            await p.evaluate(() => document.fonts.ready);
-            await render(p);
-            await p.screenshot({
-              path: ".artifacts/" + (live ? "live" : "local") + "-" + w + ".png",
-              animations: "disabled",
-            });
-          }
-          if (w === 1024) await files(p);
-          if (w === 390 || w === 1440) await fin(p, w, m);
-        } catch (e) {
-          errors.push([w, e.stack.slice(0, 670)]);
-        } finally {
-          await p.close();
+        await seen(p, w, "home");
+        for (const name of ["Filter scenarios by family"]) {
+          assert.equal(await p.getByRole("group", { name, exact: true }).count(), 1);
         }
-      }),
-    );
+        const source = p.locator('[data-repo="code"]');
+        assert(await source.isVisible(), "Source link is hidden");
+        for (const [id, url] of Object.entries({
+          code: site.code,
+          guide: site.guide,
+          manifest: "/studies/release.json",
+        })) {
+          assert.equal(await p.locator('[data-repo="' + id + '"]').getAttribute("href"), url);
+        }
+        m.links = 3;
+        if (w === 390 || w === 1440) {
+          await p.evaluate(() => document.fonts.ready);
+          await render(p);
+          await p.screenshot({
+            path: ".artifacts/" + (live ? "live" : "local") + "-" + w + ".png",
+            animations: "disabled",
+          });
+        }
+        if (w === 1024) await files(p);
+        if (w === 390 || w === 1440) await fin(p, w, m);
+      } catch (e) {
+        errors.push([w, e.stack.slice(0, 670)]);
+      } finally {
+        await p.close();
+      }
+    };
+    if (live) {
+      for (const w of viewports) await visit(w);
+    } else {
+      await Promise.all(viewports.map(visit));
+    }
   } finally {
     await browser.close();
   }
