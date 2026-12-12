@@ -75,6 +75,11 @@ export default function Home() {
   return (
     <main className="fr-home" id="top">
       <a className="skip-link" href="#forecast">Skip to forecast</a>
+      {/* A streamed response can show the header before the study module arrives. */}
+      <div id="study-pending" popover="auto">
+        <span role="status">Opening study…</span>
+        <a href="?study=rounding">Reload study</a>
+      </div>
       <header className="site-header">
         <a className="wordmark" href="#top" title="FinReplay OS home">
           <span className="wordmark-mark" aria-hidden="true">FR</span>

@@ -13,10 +13,6 @@ export function ValidationStudy() {
     <>
       {" "}
       <link rel="stylesheet" href="/study.css" />{" "}
-      <div id="study-pending" popover="auto">
-        <span role="status">Opening study…</span>
-        <a href="?study=rounding">Reload study</a>
-      </div>
       <section className="study-shelf" aria-labelledby="study-entry">
         <img
           loading="lazy"

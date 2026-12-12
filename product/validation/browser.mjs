@@ -109,6 +109,17 @@ export async function coldStart(browser, base) {
     await p.goto(base + "/", { waitUntil: "commit" });
     const trigger = p.locator("[data-study-open=head]");
     const pending = p.locator("#study-pending");
+    // The control must already have a native target in a partial response.
+    A(
+      await trigger.evaluate((button) => {
+        const node = button.popoverTargetElement;
+        return (
+          node?.id === "study-pending" &&
+          !!(node.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING)
+        );
+      }),
+      "The pending state must precede its button in the initial page",
+    );
     await trigger.focus();
     await p.keyboard.press("Enter");
     await pending.waitFor({ state: "visible" });
