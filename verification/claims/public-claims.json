@@ -13,12 +13,12 @@
       "real_client_use",
       "real_user_adoption"
     ],
-    "scanned_text_file_count": 189,
-    "scanned_text_set_sha256": "bfc46df02a4bc71afb054a4aa91cc5bbdbaa340ef5a996f8ef6de3f280c05b7f",
+    "scanned_text_file_count": 192,
+    "scanned_text_set_sha256": "315609e68161ed710e22d7519b00ef52864b856f345608beaa73b87bb0e79df8",
     "violations": []
   },
   "builder_path": "scripts/build_public_claim_registry.py",
-  "builder_sha256": "80d912913a931f7ab05a0fabc0fce7d05768c293b9d4cffac4727ec81cfa9de2",
+  "builder_sha256": "95a61ae957cd06e9ba01922a68e664bbb037dfca66f1259a56f7f1549bf72296",
   "claim_boundary": "This registry binds the README's headline quantitative claims to committed machine evidence and revalidates every structured ReplayPack claim against its support artifact and evidence class. It also binds the public-demo and public-source claims to self-hashed, time-bounded Sites and GitHub release receipts. The text scan rejects a bounded set of unsupported client, performance, validation, and adoption phrases; it is not a general natural-language proof and cannot establish continuous uptime, external review, adoption, users, financial performance, or real-world impact.",
   "headline_claims": [
     {
@@ -95,7 +95,7 @@
     "sites_version_number": 4
   },
   "registry_kind": "public_claim_traceability_and_inflation_guard",
-  "registry_sha256": "5403000b9bc0839cb3d8f9834c8ab740edaae8c1ee5c29c3d7aec2229f97b1c0",
+  "registry_sha256": "322d7dd00a05a436aaa5349c213c81d4dfc4ecec3c027364cb7965676cc5f281",
   "replaypack_surface": {
     "evidence_classes": [
       "extracted",

@@ -340,6 +340,8 @@ def _claim(
 def _public_text_paths(repository: Path) -> list[Path]:
     public_web_sources = {
         "web/README.md",
+        "product/README.md",
+        "web/app/share-study.json",
         "web/data/scenarios.json",
         "web/data/capabilities.json",
         "web/public/replaypacks/manifest.json",
