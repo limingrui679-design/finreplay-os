@@ -63,3 +63,13 @@ After an intentional study refresh, run `python3 product/rebuild.py --write`, re
 At the third quarter, projecting the current pace beats holding the balance in all five Apple years. For Microsoft in the same fiscal years, only two wins survive uncertainty from rounded disclosures.
 
 [Open the comparison](https://finreplay-evidence.limingrui2.chatgpt.site/?study=rounding) · [Data and method](validation/README.md) · [Recomputed results](validation/results.json)
+
+## Does the best share forecast also win in a typical year?
+
+Across 15 Berkshire Hathaway year-ends, continuing the current pace cut mean absolute error from 30.88 to 13.19 basis points versus holding Q3 shares fixed. Median error went the other way, from 4.28 to 4.96.
+
+We reconstructed both share classes from 32 issuer reports. Each year from 2011 to 2025, we used only reports dated before December 1 to predict year-end shares. Current pace extends the net change since last December. Fitted pace uses only prior forecast errors to scale that change. Lower is better.
+
+These retrospective forecasts cover one issuer. Report dates establish document order. Public release times may differ. This study does not predict returns.
+
+[Compare the results](https://finreplay-evidence.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)

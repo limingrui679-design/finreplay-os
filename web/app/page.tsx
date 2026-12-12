@@ -95,6 +95,7 @@ export default function Home() {
         </nav>
         <div className="fr-tools"><button type="button" className="study-trigger" data-study-open="head" popoverTarget="study-pending" popoverTargetAction="show" aria-haspopup="dialog" aria-label="Open study · Would the same rule work for Microsoft?"><svg viewBox="0 0 22 18" aria-hidden="true" width="19" height="18"><path d="M2 4h17M4 9h11M8 14h12" stroke="currentColor" strokeWidth="1.6"/><path d="M12 1v6M7 6v6M17 11v6" stroke="currentColor" strokeWidth="3"/></svg>Study</button><Link className="fr-header-link" href="/docs">Docs</Link><a data-repo="code" href="https://github.com/limingrui679-design/finreplay-os/tree/main/web" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </header>
+      <div id="follow-up" />
       <Forecast />
       <ValidationStudy />
 

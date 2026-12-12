@@ -1,0 +1,435 @@
+{
+  "title": "Does the best share forecast also win in a typical year?",
+  "answer": "Across 15 Berkshire Hathaway year-ends, continuing the current pace cut mean absolute error from 30.88 to 13.19 basis points versus holding Q3 shares fixed. Median error went the other way, from 4.28 to 4.96.",
+  "metric": "Mean absolute error relative to Q3 shares (bp)",
+  "unit": " bp",
+  "digits": 2,
+  "rows": [
+    [
+      "Hold Q3",
+      30.875056,
+      "Median 4.28 bp. Q3 balance carried forward."
+    ],
+    [
+      "Current pace",
+      13.192111,
+      "Median 4.96 bp. Beat hold in 8 of 15 years."
+    ],
+    [
+      "Prior Q4 change",
+      31.880943,
+      "Median 15.55 bp. Beat hold in 7 of 15 years."
+    ],
+    [
+      "Fitted pace",
+      14.523619,
+      "Median 8.16 bp. Beat hold in 4 of 15 years."
+    ],
+    [
+      "Freeze B shares",
+      35.258395,
+      "Median 40.63 bp. Beat hold in 6 of 15 years."
+    ]
+  ],
+  "method": "We reconstructed both share classes from 32 issuer reports. Each year from 2011 to 2025, we used only reports dated before December 1 to predict year-end shares. Current pace extends the net change since last December. Fitted pace uses only prior forecast errors to scale that change. Lower is better.",
+  "boundary": "These retrospective forecasts cover one issuer. Report dates establish document order. Public release times may differ. This study does not predict returns.",
+  "source": "Berkshire Hathaway annual and third-quarter reports, 2010 to 2025",
+  "sourceUrl": "https://www.berkshirehathaway.com/reports.html",
+  "details": {
+    "order": [
+      "Hold Q3",
+      "Current pace",
+      "Prior Q4 change",
+      "Fitted pace",
+      "Freeze B shares"
+    ],
+    "n": 15,
+    "origins": [
+      {
+        "fy": 2011,
+        "as_of": "2011-12-01",
+        "lambda": 1.0,
+        "target_a": 1650806.250667,
+        "forecasts_a": [
+          1651154.077333,
+          1652176.445138,
+          1651326.841333,
+          1652176.445138,
+          1648490.458286
+        ],
+        "absolute_bp": [
+          2.10656699,
+          8.29840467,
+          3.15288969,
+          8.29840467,
+          14.02529548
+        ]
+      },
+      {
+        "fy": 2012,
+        "as_of": "2012-12-01",
+        "lambda": 0.0,
+        "target_a": 1642945.314667,
+        "forecasts_a": [
+          1652387.68,
+          1652918.670871,
+          1652039.853333,
+          1652387.68,
+          1646848.205547
+        ],
+        "absolute_bp": [
+          57.14376504,
+          60.35724137,
+          55.03877072,
+          57.14376504,
+          23.61970455
+        ]
+      },
+      {
+        "fy": 2013,
+        "as_of": "2013-12-01",
+        "lambda": 0.0,
+        "target_a": 1643954.072,
+        "forecasts_a": [
+          1643837.398667,
+          1644138.027707,
+          1634395.033333,
+          1643837.398667,
+          1633605.178886
+        ],
+        "absolute_bp": [
+          0.70976201,
+          1.11906267,
+          58.15075551,
+          0.70976201,
+          62.95569818
+        ]
+      },
+      {
+        "fy": 2014,
+        "as_of": "2014-12-01",
+        "lambda": 0.0,
+        "target_a": 1642909.325333,
+        "forecasts_a": [
+          1642814.467333,
+          1642430.424735,
+          1642931.140667,
+          1642814.467333,
+          1634527.39041
+        ],
+        "absolute_bp": [
+          0.57741152,
+          2.91512284,
+          0.13279243,
+          0.57741152,
+          51.02179881
+        ]
+      },
+      {
+        "fy": 2015,
+        "as_of": "2015-12-01",
+        "lambda": 0.0,
+        "target_a": 1643393.224,
+        "forecasts_a": [
+          1643355.222667,
+          1643505.488435,
+          1643450.080667,
+          1643355.222667,
+          1638280.731824
+        ],
+        "absolute_bp": [
+          0.23124236,
+          0.68314162,
+          0.34597916,
+          0.23124236,
+          31.11008567
+        ]
+      },
+      {
+        "fy": 2016,
+        "as_of": "2016-12-01",
+        "lambda": 0.0,
+        "target_a": 1644320.776667,
+        "forecasts_a": [
+          1644031.364667,
+          1644245.630876,
+          1644069.366,
+          1644031.364667,
+          1636433.642039
+        ],
+        "absolute_bp": [
+          1.76038004,
+          0.45708246,
+          1.52923279,
+          1.76038004,
+          47.97435619
+        ]
+      },
+      {
+        "fy": 2017,
+        "as_of": "2017-12-01",
+        "lambda": 0.0,
+        "target_a": 1644846.324667,
+        "forecasts_a": [
+          1644716.385333,
+          1644849.704005,
+          1645005.797333,
+          1644716.385333,
+          1637405.586799
+        ],
+        "absolute_bp": [
+          0.79004097,
+          0.02054663,
+          0.96960587,
+          0.79004097,
+          45.24024892
+        ]
+      },
+      {
+        "fy": 2018,
+        "as_of": "2018-12-01",
+        "lambda": 0.0,
+        "target_a": 1640929.382667,
+        "forecasts_a": [
+          1642269.238667,
+          1641400.770125,
+          1642399.178,
+          1642269.238667,
+          1636515.026212
+        ],
+        "absolute_bp": [
+          8.1585648,
+          2.87034213,
+          8.94978301,
+          8.1585648,
+          26.87961481
+        ]
+      },
+      {
+        "fy": 2019,
+        "as_of": "2019-12-01",
+        "lambda": 0.0,
+        "target_a": 1624957.688667,
+        "forecasts_a": [
+          1631718.073333,
+          1628613.895829,
+          1630378.217333,
+          1631718.073333,
+          1624865.926813
+        ],
+        "absolute_bp": [
+          41.43108284,
+          22.40710097,
+          33.21976238,
+          41.43108284,
+          0.56236341
+        ]
+      },
+      {
+        "fy": 2020,
+        "as_of": "2020-12-01",
+        "lambda": 1.0,
+        "target_a": 1543959.980667,
+        "forecasts_a": [
+          1570636.047333,
+          1552396.664112,
+          1563875.662667,
+          1552396.664112,
+          1553503.901348
+        ],
+        "absolute_bp": [
+          169.84244512,
+          53.71507587,
+          126.80010773,
+          53.71507587,
+          60.76468637
+        ]
+      },
+      {
+        "fy": 2021,
+        "as_of": "2021-12-01",
+        "lambda": 1.0,
+        "target_a": 1477429.335333,
+        "forecasts_a": [
+          1493097.133333,
+          1475956.540093,
+          1466421.066667,
+          1475956.540093,
+          1485301.060073
+        ],
+        "absolute_bp": [
+          104.93488769,
+          9.86402832,
+          73.72774631,
+          9.86402832,
+          52.72078128
+        ]
+      },
+      {
+        "fy": 2022,
+        "as_of": "2022-12-01",
+        "lambda": 1.0,
+        "target_a": 1459733.384,
+        "forecasts_a": [
+          1466044.58,
+          1462207.959155,
+          1450376.782,
+          1462207.959155,
+          1459671.642271
+        ],
+        "absolute_bp": [
+          43.04914111,
+          16.87926267,
+          63.82208377,
+          16.87926267,
+          0.42114496
+        ]
+      },
+      {
+        "fy": 2023,
+        "as_of": "2023-12-01",
+        "lambda": 1.0,
+        "target_a": 1441482.672,
+        "forecasts_a": [
+          1445546.062,
+          1440764.986454,
+          1439234.866,
+          1440764.986454,
+          1439402.955773
+        ],
+        "absolute_bp": [
+          28.10972342,
+          4.96480579,
+          15.54987461,
+          4.96480579,
+          14.38706301
+        ]
+      },
+      {
+        "fy": 2024,
+        "as_of": "2024-12-01",
+        "lambda": 1.0,
+        "target_a": 1438223.426,
+        "forecasts_a": [
+          1437608.010667,
+          1436307.029489,
+          1433544.620667,
+          1436307.029489,
+          1432381.806287
+        ],
+        "absolute_bp": [
+          4.28082849,
+          13.33045237,
+          32.5457656,
+          13.33045237,
+          40.63430135
+        ]
+      },
+      {
+        "fy": 2025,
+        "as_of": "2025-12-01",
+        "lambda": 0.9140756,
+        "target_a": 1438223.426,
+        "forecasts_a": [
+          1438223.426,
+          1438223.426,
+          1438838.841333,
+          1438223.426,
+          1430089.008418
+        ],
+        "absolute_bp": [
+          0.0,
+          0.0,
+          4.27899673,
+          0.0,
+          56.55878937
+        ]
+      }
+    ],
+    "mean_bp": [
+      30.875056,
+      13.192111,
+      31.880943,
+      14.523619,
+      35.258395
+    ],
+    "median_bp": [
+      4.280828,
+      4.964806,
+      15.549875,
+      8.158565,
+      40.634301
+    ],
+    "wins_against_hold": [
+      0,
+      8,
+      7,
+      4,
+      6
+    ],
+    "ties_against_hold": [
+      15,
+      1,
+      0,
+      9,
+      0
+    ],
+    "omit_years": {
+      "1": {
+        "tests": 15,
+        "pace_wins": 15,
+        "minimum_gap_bp": 10.6512,
+        "years_removed_at_minimum": [
+          2020
+        ],
+        "maximum_gap_bp": 19.592414
+      },
+      "2": {
+        "tests": 105,
+        "pace_wins": 105,
+        "minimum_gap_bp": 4.15738,
+        "years_removed_at_minimum": [
+          2020,
+          2021
+        ],
+        "maximum_gap_bp": 21.575818
+      },
+      "3": {
+        "tests": 455,
+        "pace_wins": 455,
+        "minimum_gap_bp": 2.323005,
+        "years_removed_at_minimum": [
+          2020,
+          2021,
+          2022
+        ],
+        "maximum_gap_bp": 23.641592
+      },
+      "4": {
+        "tests": 1365,
+        "pace_wins": 1365,
+        "minimum_gap_bp": 0.430104,
+        "years_removed_at_minimum": [
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "maximum_gap_bp": 26.003347
+      },
+      "5": {
+        "tests": 3003,
+        "pace_wins": 3001,
+        "minimum_gap_bp": -1.429283,
+        "years_removed_at_minimum": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "maximum_gap_bp": 28.648872
+      }
+    }
+  }
+}
