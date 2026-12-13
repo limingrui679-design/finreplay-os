@@ -73,3 +73,15 @@ We reconstructed both share classes from 32 issuer reports. Each year from 2011 
 These retrospective forecasts cover one issuer. Report dates establish document order. Public release times may differ. This study does not predict returns.
 
 [Compare the results](https://finreplay-evidence.limingrui2.chatgpt.site/?replica=0.0) · [Reproduce the check](validation/replication/README.md) · [Aggregate results](validation/replication/results.json)
+
+## How much does waiting for the Q3 filing change the replay?
+
+By November 5, 6 of 14 Berkshire filings were pending. Mean pace error was 94.15 bp versus 95.13 for carry, compared with 13.54 versus 32.93 by November 10.
+
+We matched 30 SEC records to Berkshire share counts and tested five fixed 4 pm Eastern cutoffs in 2012 to 2025. The replay uses EDGAR acceptance time and filing date. Each rule carries the prior December balance until Q3 enters the two-report series. A second run adds a 24-hour delay.
+
+EDGAR timestamps describe one filing channel. An issuer may release figures earlier. The replay omits Q1 and Q2 and makes no investment recommendation.
+
+[Explore all 11 comparisons](https://finreplay-evidence.limingrui2.chatgpt.site/?test=0.0) · [Run the experiment](validation/extension/README.md) · [Inspect the results](validation/extension/results.json)
+
+Run `python3 product/validation/extension/views.py --check` from the repository root with Python 3.11+ to compare every chart with the checked results. Omit `--check` to rebuild the views.

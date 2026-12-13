@@ -29,6 +29,8 @@
   },
   "assets": {
     "public/evidence.json": "9057b214129ffebc065ae07c66bc28d0e4d4af51712f9c928b59e3fddd21634b",
+    "public/extension.js": "b4f625d07c817a73688139620ee8cff43cb598ec1f381321207d055e63be6458",
+    "public/extension.json": "e6906b413ed359a79b9fdbd98c6ef4ee26b6d0d05e3eb51e8138a89671acae83",
     "public/og.png": "17c894f7447757be078bed4d6649449af6a2925813a5f26671059436ef07f21a",
     "public/release-timing.html": "d62e7c5d2248976c2961e04d896392320e6f4183a6fadb8a4519b06fe6950e72",
     "public/replaypacks/bea-pio-2020.zip": "1f09baa99ed2eb4438b0e40b18d068e2d603cbac33fcb3bbf264e03c4d86548d",
@@ -62,7 +64,7 @@
     "public/replaypacks/treasury-curve-2023.zip": "250c9b4ff92149d77160087e4a77bd3465b3089bab4dafecd399ee44087a6a48",
     "public/replaypacks/treasury-tga-2023.zip": "02e85631e09a9f1cc761b1ea9d842b43dbe5b5afd1bbdf08791d8c144800d345",
     "public/replaypacks/western-alliance-2023.zip": "a6950e7d70b90de118aa1b25c41556e0486215061561e0c2b027989415437806",
-    "public/replication.js": "aaa4b7b63975d125460fd6e992c65e7d80ca0f90858bde1c45c919fd58f3b351",
+    "public/replication.js": "3a515af7fb7feed6d9624816abe31bc2fbded6fc4ad2762624874b4ead43116d",
     "public/replication.json": "1d5fe286e5a7eed81de12eddc65ef4d9d3dbabb74d177577fde4e49c60e923e1",
     "public/review/finreplay-os-18087f8.zip": "f18290adc4f225c68a60d9556878d5c0ddba14c26b658b5b629f0f45238eab5c",
     "public/review/finreplay-review-manifest.json": "432ba3517ad3a5189dee89ddaf566afa4be4c701957c59dd9e505ef459913af5",
@@ -70,7 +72,7 @@
     "public/studies/forecast-updates.csv": "6630b46d77fbdfb3268250c8ce3a112da1bff268b84f8cba87b38cf882e2afe9",
     "public/studies/forecasts.csv": "13b12f70d9208287a4bc09c6a1158146a78b77ddfc385e7fa4e947bfd158ed3f",
     "public/studies/seasonality.csv": "262d47354f2b3298f3aa1aaf3353a0e9f9a0ddd2fd631e16ab2eb2ea3da053e8",
-    "public/study.css": "98d2ce9cafdce26a871eec24d54963dd063b79a82929b19125821338505cc553",
+    "public/study.css": "32765bb383de4f70423e0cf2461b732d417adad6f3226373a38f74255b9038c1",
     "public/study.js": "33b5fe57d809ede68393a2cac6435ed55f68568d963abde02d088d2154441265"
   }
 }
