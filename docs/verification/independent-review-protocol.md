@@ -13,7 +13,7 @@ resolved when confirmed, and independently rechecked on the resolving revision.
 
 All of the following are required:
 
-1. A named source commit and a SHA-256-verified source archive or an equivalent fresh clone.
+1. A full source commit from a fresh Git clone and a SHA-256 digest of its source archive.
 2. A fresh environment created by the reviewer, with OS, architecture, runtime, and the
    `requirements-dev.lock` hash.
 3. Exact commands, exit codes, and hashes of retained stdout and stderr—not pasted maintainer logs.
@@ -64,7 +64,23 @@ schema, or a maintainer-authored Issue into independent evidence.
 
 ## Fresh-environment baseline
 
-From the root of the extracted review archive or clone:
+Use a **full Git clone** with Python 3.12 (3.11 is also supported). Start in a new parent
+directory. Keep the complete history for commit ancestry and historical receipt checks.
+Record the exact revision before running any tests.
+
+The [historical source ZIP](../../web/public/review/finreplay-os-18087f8.zip) preserves
+revision `18087f8`. It predates both `requirements-dev.lock` and the capture helper.
+Keep it with the historical [manifest](../../web/public/review/finreplay-review-manifest.json)
+for inspection. An extracted ZIP also lacks the Git history used by the commands below.
+
+```bash
+git clone https://github.com/limingrui679-design/finreplay-os.git
+cd finreplay-os
+git rev-parse HEAD
+git rev-parse --is-shallow-repository  # expect false
+```
+
+Ensure `python3` selects the supported version. Install in this clone.
 
 ```bash
 python3 -m venv .venv
@@ -75,7 +91,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/verify_internal_quality_receipt.py
 ```
 
-The reviewer must retain the archive SHA-256, `git rev-parse HEAD` when Git metadata is available,
+The reviewer must retain the archive SHA-256, `git rev-parse HEAD`,
 runtime versions, the SHA-256 printed by `verify_python_dependency_lock.py`, and the complete
 command outputs outside the source tree. Output hashes in the public record allow later comparison
 without forcing publication of machine paths, usernames, or unrelated environment data. The lock
@@ -91,7 +107,25 @@ Once the fresh-environment baseline passes, run the target on your own machine. 
 
 Open `capture.json` alongside `stdout.log` and `stderr.log`. The command returns the target's exit status and preserves evidence from failed targets. Read the logs before sharing them; they can contain local paths. The four bounded targets in the table above are available in the command’s help. For the full SEC reprocessing route or a custom target, retain the same evidence while following its own instructions.
 
-After the issue is resolved, repeat the command on the resolving revision with a second output directory. Use the two captures to fill the reproduction and recheck sections of your review. Add your own observations, issue analysis, qualifications and attestation. A capture contains no identity or sign-off and stays outside the completed-record catalog.
+After disposition, fetch the resolving commit, check it out and repeat the environment
+checks above. For a confirmed issue, use a later resolving commit. An evidence-backed
+rebuttal may use the same revision. Run the same target again in a new output directory
+such as `../finreplay-recheck`. Use the first capture for `subject` and `environment`,
+then include the commands from both runs under `reproduction` and `recheck`, respectively.
+Add your own observations, issue analysis, qualifications and attestation.
+
+Before submission, compare the record against both private captures locally. Run this
+from a checkout that contains both commits. For example, with a local `../review.json`:
+
+```bash
+.venv/bin/python scripts/validate_independent_review_records.py ../review.json \
+  --capture-pair ../finreplay-first-run ../finreplay-recheck
+```
+
+The optional check compares timestamps, revisions, dependency locks, target, commands,
+log hashes and locally retained Git archives. The ordinary catalog check has no access
+to private captures and reports zero capture pairs checked. Keep captures outside the
+public catalog. Each is a record of execution without reviewer identity or sign-off.
 
 ## Issue and resolution rules
 
