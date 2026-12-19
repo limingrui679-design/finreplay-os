@@ -25,6 +25,23 @@ DEFAULT_SCHEMA = REPOSITORY / "verification/review/independent-review.schema.jso
 DEFAULT_RECORDS = REPOSITORY / "verification/review/records"
 
 
+def _catalog_paths(directory: Path) -> list[Path]:
+    """Visit every JSON file, including nested records, without following links."""
+    if directory.is_symlink():
+        raise ValueError(f"unexpected symbolic link in review catalog: {directory}")
+    paths = []
+    for path in sorted(directory.iterdir()):
+        if path.is_symlink():
+            raise ValueError(f"unexpected symbolic link in review catalog: {path}")
+        if path.is_dir():
+            paths.extend(_catalog_paths(path))
+        elif path.suffix.lower() == ".json":
+            if not path.is_file():
+                raise ValueError(f"expected a regular review file: {path}")
+            paths.append(path)
+    return paths
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("records", nargs="*", type=Path)
@@ -44,11 +61,14 @@ def main() -> None:
     schema = _load_object(schema_path)
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
-    record_paths = (
-        sorted(path.resolve() for path in args.records)
-        if args.records
-        else sorted(DEFAULT_RECORDS.glob("*.json"))
-    )
+    try:
+        record_paths = (
+            sorted(path.resolve() for path in args.records)
+            if args.records
+            else _catalog_paths(DEFAULT_RECORDS)
+        )
+    except (OSError, ValueError) as exc:
+        parser.error(f"cannot enumerate review records: {exc}")
 
     errors: list[str] = []
     review_ids: set[str] = set()
@@ -157,6 +177,11 @@ def _semantic_errors(path: Path, record: dict[str, Any]) -> list[str]:
         if not _is_ancestor(revision, "HEAD"):
             errors.append(f"{path}:{pointer}: commit is absent from checkout history")
             return False
+        # merge-base alone also accepts annotated tag objects pointing to a commit.
+        kind = subprocess.check_output(["git", "cat-file", "-t", revision], cwd=REPOSITORY)
+        if kind.strip() != b"commit":
+            errors.append(f"{path}:{pointer}: expected a commit object")
+            return False
         return True
 
     have_subject = in_history(subject_revision, "/subject/revision")
@@ -207,11 +232,23 @@ def _semantic_errors(path: Path, record: dict[str, Any]) -> list[str]:
             if (
                 isinstance(cmd, dict)
                 and isinstance(cmd.get("argv"), list)
-                and cmd["argv"][1:] in TARGETS.values()
+                and _is_bounded_command(cmd["argv"])
                 and cmd.get("exit_code") != 0
             ):
                 errors.append(f"{path}:/recheck/commands: bounded recheck command failed")
     return errors
+
+
+def _is_bounded_command(argv: list[Any]) -> bool:
+    """Recognize both the capture command and the protocol's direct pytest form."""
+    if argv[1:] in TARGETS.values():
+        return True
+    return bool(
+        argv
+        and isinstance(argv[0], str)
+        and Path(argv[0]).name in {"pytest", "pytest.exe"}
+        and ["-m", "pytest", *argv[1:]] in TARGETS.values()
+    )
 
 
 def _datetime(value: object, path: Path, pointer: str, errors: list[str]) -> datetime | None:

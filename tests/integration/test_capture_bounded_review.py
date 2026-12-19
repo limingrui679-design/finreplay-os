@@ -90,3 +90,24 @@ def test_rejects_ambiguous_source_or_destination(checkout: Path, tmp_path: Path)
     assert dirty.returncode == 1
     assert "clean" in dirty.stderr
     assert not (tmp_path / "output").exists()
+
+
+def test_checkout_interpreter_keeps_local_paths_out_of_command(
+    checkout: Path, tmp_path: Path
+) -> None:
+    python = checkout / ".venv/bin/python"
+    python.parent.mkdir(parents=True)
+    python.symlink_to(sys.executable)
+    (checkout / ".git/info/exclude").write_text(".venv/\n")
+    output = tmp_path / "private-run"
+    result = subprocess.run(
+        [str(python), "scripts/capture_bounded_review.py", "scenario-catalog-30", str(output)],
+        cwd=checkout,
+        check=False,
+        text=True,
+        capture_output=True,
+    )
+    assert result.returncode == 7, result.stderr
+    data = json.loads((output / "capture.json").read_text())
+    assert data["command"]["argv"] == [".venv/bin/python", "scripts/verify_scenario_catalog.py"]
+    assert (output / "stdout.log").read_bytes() == b"result\n"

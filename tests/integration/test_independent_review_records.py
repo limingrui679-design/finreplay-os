@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
 import subprocess
 import sys
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +16,21 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 SHA256 = "0" * 64
 
 
-def test_empty_review_catalog_is_valid_but_does_not_claim_external_evidence() -> None:
+def _assert_validation_only(output: str, count: int) -> None:
+    fields = dict(item.split("=", 1) for item in output.split())
+    assert fields["schema_valid_records"] == str(count)
+    assert fields["schema_validation_only"] == "true"
+    assert fields["capture_pairs_checked"] == "0"
+    assert set(fields) == {
+        "schema_valid_records",
+        "schema_validation_only",
+        "capture_pairs_checked",
+        "schema_sha256",
+        "review_ids",
+    }
+
+
+def test_checkout_catalog_reports_actual_record_count_without_awarding_credit() -> None:
     completed = subprocess.run(
         [sys.executable, "scripts/validate_independent_review_records.py"],
         cwd=REPOSITORY,
@@ -23,9 +39,70 @@ def test_empty_review_catalog_is_valid_but_does_not_claim_external_evidence() ->
         text=True,
     )
 
-    assert "schema_valid_records=0" in completed.stdout
-    assert "schema_validation_only=true" in completed.stdout
-    assert "independent_review_completed=true" not in completed.stdout
+    catalog = REPOSITORY / "verification/review/records"
+    expected = sum(p.is_file() and p.suffix.lower() == ".json" for p in catalog.rglob("*"))
+    _assert_validation_only(completed.stdout, expected)
+
+
+@pytest.fixture
+def run_catalog(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[[], None]:
+    """Exercise no-argument CLI discovery with test-only records in a temporary directory."""
+    monkeypatch.syspath_prepend(str(REPOSITORY / "scripts"))
+    validator = importlib.import_module("validate_independent_review_records")
+    monkeypatch.setattr(validator, "DEFAULT_RECORDS", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["validate_independent_review_records.py"])
+    entrypoint: Callable[[], None] = validator.main
+    return entrypoint
+
+
+def test_catalog_empty_then_populated_remains_validation_only(
+    tmp_path: Path, run_catalog: Callable[[], None], capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "README.md").write_text("Workflow only.")
+    run_catalog()
+    _assert_validation_only(capsys.readouterr().out, 0)
+    first = _record()
+    (tmp_path / "one.json").write_text(json.dumps(first))
+    run_catalog()
+    _assert_validation_only(capsys.readouterr().out, 1)
+    group = tmp_path / "nested"
+    group.mkdir()
+    second = dict(first, review_id="review-2026-0002")
+    (group / "two.JSON").write_text(json.dumps(second))
+    run_catalog()
+    output = capsys.readouterr().out
+    _assert_validation_only(output, 2)
+    assert "review_ids=review-2026-0001,review-2026-0002" in output
+
+
+def test_catalog_rejects_all_errors_even_with_a_valid_first_record(
+    tmp_path: Path, run_catalog: Callable[[], None], capsys: pytest.CaptureFixture[str]
+) -> None:
+    record = _record()
+    (tmp_path / "one.json").write_text(json.dumps(record))
+    (tmp_path / "two.json").write_text(json.dumps(record))
+    bad = tmp_path / "more"
+    bad.mkdir()
+    (bad / "three.JSON").write_text("{")
+    record["reviewer"]["is_finreplay_maintainer"] = True
+    (bad / "four.json").write_text(json.dumps(dict(record, review_id="review-2026-0004")))
+    with pytest.raises(SystemExit, match="validation failed"):
+        run_catalog()
+    result = capsys.readouterr()
+    assert not result.out
+    assert "duplicate review_id" in result.err
+    assert "three.JSON" in result.err
+    assert "/reviewer/is_finreplay_maintainer" in result.err
+
+
+def test_catalog_rejects_directory_links(
+    tmp_path: Path, run_catalog: Callable[[], None], capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "loop").symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(SystemExit) as exc:
+        run_catalog()
+    assert exc.value.code == 2
+    assert "symbolic link" in capsys.readouterr().err
 
 
 def test_completed_review_record_validates_against_schema_and_git_history(
@@ -249,6 +326,60 @@ def test_confirmed_fix_needs_a_new_revision_but_rebuttal_may_keep_it(tmp_path: P
     assert "bounded recheck command failed" in _validate(path).stderr
     path.write_text('{"record_status":"complete","record_status":"pending"}')
     assert "duplicate field" in _validate(path).stderr
+
+
+@pytest.mark.parametrize(
+    ("target", "test_file"),
+    [
+        ("timevault-revision-boundary", "test_engine_method_evidence.py"),
+        ("billion-row-small-chain", "test_sec_edgar_final_scale_evidence.py"),
+    ],
+)
+def test_catalog_rejects_failed_direct_pytest_command(
+    tmp_path: Path,
+    target: str,
+    test_file: str,
+) -> None:
+    record = _record()
+    record["subject"]["target_id"] = target
+    command = record["recheck"]["commands"][0]
+    command["argv"] = [".venv/bin/pytest", "-q", f"tests/integration/{test_file}"]
+    path = tmp_path / "review.json"
+    path.write_text(json.dumps(record))
+    assert _validate(path).returncode == 0
+    command["exit_code"] = 1
+    path.write_text(json.dumps(record))
+    result = _validate(path)
+    assert result.returncode != 0
+    assert "bounded recheck command failed" in result.stderr
+
+
+def test_resolution_must_name_a_commit_not_an_annotated_tag(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    record = _record()
+    commit = record["subject"]["revision"]
+    # Keep the tag object in a throwaway store. No refs or source checkout files change.
+    objects = tmp_path / "objects"
+    objects.mkdir()
+    original = _git("rev-parse", "--path-format=absolute", "--git-path", "objects")
+    monkeypatch.setenv("GIT_ALTERNATE_OBJECT_DIRECTORIES", original)
+    monkeypatch.setenv("GIT_OBJECT_DIRECTORY", str(objects))
+    tag = subprocess.check_output(
+        ["git", "mktag"],
+        cwd=REPOSITORY,
+        text=True,
+        input=(
+            f"object {commit}\ntype commit\ntag fixture\n"
+            "tagger Test <test@example.invalid> 1700000000 +0000\n\nfixture\n"
+        ),
+    ).strip()
+    record["resolution"]["revision"] = tag
+    path = tmp_path / "review.json"
+    path.write_text(json.dumps(record))
+    result = _validate(path)
+    assert result.returncode != 0
+    assert "/resolution/revision: expected a commit object" in result.stderr
 
 
 def _capture_fixture(folder: Path, record: dict[str, Any], phase: str) -> None:

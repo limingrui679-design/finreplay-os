@@ -105,6 +105,10 @@ Once the fresh-environment baseline passes, run the target on your own machine. 
 .venv/bin/python scripts/capture_bounded_review.py timevault-revision-boundary ../finreplay-first-run
 ```
 
+With the checkout's `.venv`, the helper invokes Python by its repository-relative path so
+the recorded command omits your home directory. If you use an external interpreter, check
+the full path before publishing. Keep the original command intact for local comparison.
+
 Open `capture.json` alongside `stdout.log` and `stderr.log`. The command returns the target's exit status and preserves evidence from failed targets. Read the logs before sharing them; they can contain local paths. The four bounded targets in the table above are available in the command’s help. For the full SEC reprocessing route or a custom target, retain the same evidence while following its own instructions.
 
 After disposition, fetch the resolving commit, check it out and repeat the environment
@@ -144,6 +148,12 @@ it with only the successful result.
 Completed records belong under `verification/review/records/` only after the reviewer has approved
 the public identity and conflict disclosure. Raw logs may remain outside Git if they contain local
 paths or personal data; their SHA-256 values and narrowly redacted excerpts can be recorded instead.
+
+Run `.venv/bin/python scripts/validate_independent_review_records.py` without arguments
+to check the full catalog. It includes nested JSON files regardless of extension case.
+Symbolic links, duplicate review IDs and invalid records fail the check. An empty directory
+passes with zero records. A nonzero count reports validated files only. The command never
+awards credit for gate G.
 
 Schema validation proves only that the required fields are present and well formed. It does not
 authenticate the reviewer, prove their qualifications, prove that they personally ran the commands,

@@ -56,7 +56,12 @@ def capture(repo: Path, target: str, output: Path) -> int:
         check=True,
     )
     lock_hash = _digest(repo / "requirements-dev.lock")
-    argv = [sys.executable, *TARGETS[target]]
+    # Run the checkout's virtualenv by relative path. This keeps the exact argv
+    # publishable without disclosing the reviewer's home directory.
+    interpreter = Path(sys.executable)
+    if interpreter.is_relative_to(repo / ".venv"):
+        interpreter = interpreter.relative_to(repo)
+    argv = [str(interpreter), *TARGETS[target]]
     stdout_path, stderr_path = output / "stdout.log", output / "stderr.log"
     started = datetime.now(UTC).isoformat()
     with stdout_path.open("xb") as out, stderr_path.open("xb") as err:
