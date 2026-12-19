@@ -39,7 +39,7 @@ The offline SVB replay ships as a source-linked ReplayPack. The [user handbook](
 | Official-source validation | 30 live-validated formal adapters, each with a temporal-coverage label and receipt |
 | Scenario runners | 30/30 internally replay-proven bounded scenarios with installable input locks |
 | Scale path | 244 continuous SEC EDGAR daily partitions with 1,014,736,394 exact physical CSV rows in the committed scale manifest |
-| Clean quality gate | 2,232/2,232 tests passed with 90.353375% branch-aware combined coverage on commit `deac615efe39` |
+| [Recorded quality gate](verification/evidence/internal-quality-gates.json) | 2,237/2,237 tests passed with 90.353375% branch-aware combined coverage on commit `928e2dcedea0` |
 | Public demo and external review | Public demo achieved; independent review pending |
 
 The [acceptance matrix](docs/verification/acceptance-matrix.md) defines each completion rule. The

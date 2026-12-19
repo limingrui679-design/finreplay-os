@@ -216,16 +216,18 @@ typing and lint; dependency and secret scanning; hostile archive/CSV/JSON limits
 fresh-archive reconstruction; fixed-version benchmarks; usable CLI/API; responsive, accessible,
 read-only ReplayStudio; exportable reports; and visible simulation/evidence labels.
 
-Current status: **PROVEN internally.** The self-hashed
-`verification/evidence/internal-quality-gates.json` receipt binds a clean `deac615efe39` subject
-commit and records 2,232/2,232 passing tests across 99 files. Coverage.py ran with branch
-measurement enabled and reported 90.353375% combined statement-plus-branch coverage; the distinct
-branch-only rate is disclosed as 82.766247% rather than being relabelled. Ruff and strict mypy
+Current status: **PROVEN internally.** The [quality receipt](../../verification/evidence/internal-quality-gates.json)
+records 2,237/2,237 passing tests across 100 files on a clean checkout of `928e2dcedea0`.
+Coverage.py measured 90.353375% combined statement-plus-branch coverage and 82.766247%
+branch-only coverage. The public demo's reference run has its own
+[archived receipt](https://github.com/limingrui679-design/finreplay-os/blob/18087f8fe4f6b08885e75ed481d21f115f8e1ab4/verification/evidence/internal-quality-gates.json).
+
+For the repository receipt, Ruff and strict mypy
 passed. Pip-audit checked 82 installed third-party packages across the complete resolved environment,
 including pip and development tooling, with zero known vulnerabilities at the recorded time. The
 editable local `finreplay-os` package is separately recorded as one skipped item because it has no
 PyPI advisory coordinate; its code is instead covered by the recorded tests, typing, lint, and scans.
-The non-disclosing local scanner checked 1,516 tracked text files and 15,186,861 UTF-8 bytes with zero
+The non-disclosing local scanner checked 1,524 tracked text files and 15,244,284 UTF-8 bytes with zero
 credential/privacy-path findings; pinned gitleaks, CodeQL, and dependency-review workflows are
 recorded as configured but not locally executed. The full run includes hostile ZIP expansion,
 CSV/container/schema, JSON/content-type and unsafe-path cases; a credentials-removed, socket-denied
@@ -247,12 +249,12 @@ reproduction.
 Every public number must resolve to a machine result. Public data is not a client engagement,
 historical replay is not live trading, shadow mode is not deployment, simulated P&L is not return,
 and stars are not users or impact. Current status: **PROVEN internally.** The deterministic,
-self-hashed `verification/claims/public-claims.json` registry binds the six README headline
-quantities to their exact machine artifacts and hashes, validates all 31 committed ReplayPack
-reports and all 155 structured claims against the typed evidence-label contract, and seals the
-complete 186-file tracked public text surface, including the public site copy, independent-review
-protocol, and downloadable
-review manifest. Its bounded language guard reports zero affirmative
+self-hashed [claim registry](../../verification/claims/public-claims.json) binds six headline
+quantities to machine artifacts and hashes. It validates 31 committed ReplayPack reports and
+155 structured claims against the typed evidence-label contract. The
+[registry builder](../../scripts/build_public_claim_registry.py) scans 193 public text files,
+including the public site copy, independent-review protocol, and downloadable review manifest.
+Its bounded language guard reports zero affirmative
 deployment, client, performance, external-validation, or adoption violations and requires the
 README truth boundaries to remain present. The registry rebuilds byte-identically in integration
 tests. This is repository-internal claim traceability and a targeted inflation guard, not general
