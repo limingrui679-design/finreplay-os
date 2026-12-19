@@ -20,7 +20,7 @@
     "lib/capabilities.ts": "7d2e5c5d519b8333b8e361629d06f22679607bb51309a2f249be573ea118dfc4",
     "lib/scenarios.ts": "44adea74ce95f7ed0cfb30f8c575567dd0b70881c525ea4bdf77cb4e2b625b1a",
     "next.config.ts": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
-    "package-lock.json": "a2651077b4dc7d1c043755c3ffb8f71a0bf994577daeabcd14c1edcfb890a053",
+    "package-lock.json": "ed47f93273276396c680e576aecbfcf89dccdd97f0434134c90e3e145e4753eb",
     "package.json": "cfdb2e992388d8e1676963d312c3f51739d132a791839cd5e7f9e0a205c1349a",
     "postcss.config.mjs": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
     "tsconfig.json": "379054f6cec60ebd0e18c47a3ce72b2cc1b3f7abd0037c668e87cb2070891147",
